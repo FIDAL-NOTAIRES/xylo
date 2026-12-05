@@ -2,6 +2,21 @@
 
 Écrit automatiquement par `/api/veille`. Le plus récent en tête.
 
+## 05/12/2026 — 2 écart(s)
+
+Moisson en 14.3 s · 25 départements, 8797 communes classées · 32 valeur(s) non arbitrée(s).
+
+### Arrêtés actualisés (nouvelle date) (1)
+
+- **Charente `16` (département)** — termites : date d'arrêté 2005-03-08 → 2026-07-24 · [arrêté](https://cerema.box.com/s/12egz5k3xe37qgnnrj90lrsz2xhm36ck)
+
+### Liens modifiés (1)
+
+- **Charente `16` (département)** — termites : lien de l'arrêté modifié
+
+> Les arrêtés nouveaux ou actualisés sont à archiver au dépôt (`ap-{code}-{risque}-{AAAAMMJJ}.pdf`) : les liens Cerema ne sont pas récupérables automatiquement, voir l'addendum au mémo.
+
+
 ## 04/12/2026 — aucun écart
 
 Moisson en 15.3 s · 25 départements, 8797 communes classées · 32 valeur(s) non arbitrée(s).
