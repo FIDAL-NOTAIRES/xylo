@@ -313,6 +313,25 @@ function entreeJournal(jour, ecarts, douteux, ms, volumes) {
 module.exports = async function (req, res) {
   const jeton = process.env.GITHUB_TOKEN;
   const secret = process.env.CRON_SECRET;
+
+  /* 13/12/2026 — LECTURE DU JOURNAL (?journal=1) : MORNING lisait VEILLE.md
+     directement sur GitHub, sans clé ; le dépôt devant passer en privé, XYLO
+     sert désormais lui-même son journal, lu avec son jeton. Lecture seule,
+     sans moisson, ouverte à toutes les origines (le journal ne contient que
+     des arrêtés publics), jamais mise en cache. */
+  if (req.query && (req.query.journal === "1" || req.query.journal === "true")) {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Cache-Control", "no-store");
+    if (!jeton) return res.status(500).json({ erreur: "GITHUB_TOKEN absent" });
+    try {
+      const f = await ghLire(F_JOURNAL, jeton);
+      if (!f) return res.status(404).json({ erreur: "journal introuvable" });
+      res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+      return res.status(200).send(f.contenu);
+    } catch (e) {
+      return res.status(502).json({ erreur: String(e.message || e).slice(0, 200) });
+    }
+  }
   const dry = !!(req.query && (req.query.dry === "1" || req.query.dry === "true"));
 
   if (secret) {
