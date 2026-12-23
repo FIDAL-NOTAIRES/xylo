@@ -4,6 +4,12 @@
 
 ## 23/12/2026 — aucun écart
 
+Moisson en 16.8 s · 25 départements, 8797 communes classées · 32 valeur(s) non arbitrée(s).
+
+Rien à signaler.
+
+## 23/12/2026 — aucun écart
+
 Moisson en 13.9 s · 25 départements, 8797 communes classées · 32 valeur(s) non arbitrée(s).
 
 Rien à signaler.
