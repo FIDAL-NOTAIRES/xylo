@@ -675,11 +675,208 @@ function lirePeb(geom){
         if(!f.geometry || !seTouchent(geom, f.geometry)) return;
         var p = f.properties || {}, cle = (p.code_oaci || "") + "|" + (p.zone || "");
         if(vus[cle]) return; vus[cle] = 1;
-        zones.push({ zone:p.zone, nom:p.nom, oaci:p.code_oaci, date:String(p.date_arret || "").slice(0,10), doc:p.ref_doc });
+        zones.push({ zone:p.zone, nom:p.nom, oaci:p.code_oaci, date:String(p.date_arret || "").slice(0,10), doc:p.ref_doc, geom:f.geometry });
       });
       return zones;
     });
 }
+/* ============================================================
+   01/01/2027 (JFD, piste 4) — CARTE PARCELLE / PÉRIMÈTRE ET RECOUVREMENT
+   Règles du 29/08/2026 : parcelle en carmin, périmètre en violet, partie
+   commune légendée, échelle graphique, date de la source et date
+   d'extraction sous la carte. Trois états : en totalité, en partie
+   (part de la surface, sans seuil), hors périmètre.
+   La part est mesurée par sondage : un semis régulier de points sur la
+   parcelle, chacun testé contre le périmètre. Elle est donc donnée « environ ».
+   ============================================================ */
+function polysDe(geom){ return !geom ? [] : (geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates); }
+function boite(rings){
+  var b = [Infinity, Infinity, -Infinity, -Infinity];
+  rings.forEach(function(r){ r.forEach(function(p){
+    if(p[0] < b[0]) b[0] = p[0]; if(p[1] < b[1]) b[1] = p[1]; if(p[0] > b[2]) b[2] = p[0]; if(p[1] > b[3]) b[3] = p[1];
+  }); });
+  return b;
+}
+function boitesSeCroisent(a, b){ return a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1]; }
+/* Tracé du débroussaillement : la couche rend des massifs entiers (plusieurs mégaoctets). On ne garde que les
+   polygones proches de la parcelle (un kilomètre autour), qui servent à la mesure et au dessin. */
+function lireOldTrace(geom){
+  var u = WFS + "?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=" +
+    encodeURIComponent("DEBROUSSAILLEMENT:debroussaillement") +
+    "&OUTPUTFORMAT=application/json&COUNT=5&SRSNAME=EPSG:4326&CQL_FILTER=" +
+    encodeURIComponent("INTERSECTS(geom,SRID=4326;" + wkt(geom) + ")");
+  return fetch(u).then(function(r){ if(!r.ok) throw new Error("old " + r.status); return r.json(); })
+    .then(function(j){
+      var bp = boite(anneaux(geom)), m = 0.012, zone = [bp[0]-m, bp[1]-m, bp[2]+m, bp[3]+m], out = [];
+      (j.features || []).forEach(function(f){
+        polysDe(f.geometry).forEach(function(p){ if(p[0] && boitesSeCroisent(boite([p[0]]), zone)) out.push(p); });
+      });
+      return out;
+    });
+}
+function dansPolys(pt, polys){
+  for(var i = 0; i < polys.length; i++){
+    var p = polys[i]; if(!p[0] || !dansAnneau(pt, p[0])) continue;
+    var trou = false;
+    for(var k = 1; k < p.length; k++){ if(dansAnneau(pt, p[k])){ trou = true; break; } }
+    if(!trou) return true;
+  }
+  return false;
+}
+/* Part de la parcelle située dans le périmètre : { pct (0 à 100), dedans, total } ; null si la mesure est impossible. */
+function recouvrement(geom, polys){
+  if(!geom || !polys || !polys.length) return null;
+  var bp = boite(anneaux(geom)), pp = polysDe(geom), N = 90, total = 0, dedans = 0;
+  var proches = polys.filter(function(p){ return boitesSeCroisent(boite([p[0]]), bp); });
+  var dx = (bp[2] - bp[0]) / N, dy = (bp[3] - bp[1]) / N, bandes = [];
+  for(var j = 0; j < N; j++){
+    var debut = -1;
+    for(var i = 0; i <= N; i++){
+      var oui = false;
+      if(i < N){
+        var pt = [bp[0] + (i + 0.5) * dx, bp[1] + (j + 0.5) * dy];
+        if(dansPolys(pt, pp)){ total++; if(dansPolys(pt, proches)){ dedans++; oui = true; } }
+      }
+      if(oui && debut < 0) debut = i;
+      if(!oui && debut >= 0){ bandes.push([bp[0] + debut * dx, bp[1] + j * dy, bp[0] + i * dx, bp[1] + (j + 1) * dy]); debut = -1; }
+    }
+  }
+  if(!total) return null;
+  /* bandes : les cases du sondage communes à la parcelle et au périmètre — c'est elles que la carte dessine */
+  return { pct: 100 * dedans / total, dedans: dedans, total: total, bandes: bandes };
+}
+function partTxt(r){
+  if(!r) return L("part non mesurée", "share not measured");
+  if(r.dedans === r.total) return L("en totalité", "wholly");
+  if(!r.dedans) return L("en limite, moins de 1 % de la surface", "at the boundary, under 1% of the area");
+  var p = Math.round(r.pct); if(p < 1) p = 1; if(p > 99) p = 99;
+  return L("en partie, environ " + p + " % de la surface", "in part, about " + p + "% of the area");
+}
+var carteNo = 0;
+/* Dessin : projection locale en mètres autour de la parcelle. zones = [{ polys, lib }] */
+function carteSvg(geom, zones){
+  var bp = boite(anneaux(geom)), lon0 = (bp[0] + bp[2]) / 2, lat0 = (bp[1] + bp[3]) / 2;
+  var KY = 111320, KX = 111320 * Math.cos(lat0 * Math.PI / 180), W = 640, H = 400;
+  var demiL = Math.max((bp[2] - bp[0]) * KX / 2 * 2.6, 110), demiH = demiL * H / W;
+  if((bp[3] - bp[1]) * KY / 2 * 2.6 > demiH){ demiH = (bp[3] - bp[1]) * KY / 2 * 2.6; demiL = demiH * W / H; }
+  var ech = W / (2 * demiL);                       /* pixels par mètre */
+  function px(p){
+    var x = (p[0] - lon0) * KX * ech + W / 2, y = H / 2 - (p[1] - lat0) * KY * ech;
+    /* les sommets lointains sont ramenés sur un grand cadre : le tracé garde sa forme dans la vue, le dessin reste léger */
+    return [x, y];
+  }
+  /* un anneau est découpé sur le cadre de la vue, côté par côté : ce qui sort de la vue est coupé net, sans déformer ce qui reste */
+  function rogner(qs){
+    var cotes = [[0, -40, 1], [0, W + 40, -1], [1, -40, 1], [1, H + 40, -1]];
+    cotes.forEach(function(c){
+      var ax = c[0], lim = c[1], sens = c[2], out = [], n = qs.length;
+      function dedans(q){ return sens * (q[ax] - lim) >= 0; }
+      for(var i = 0; i < n; i++){
+        var a = qs[i], b = qs[(i + 1) % n], da = dedans(a), db = dedans(b);
+        if(da) out.push(a);
+        if(da !== db){
+          var k = (lim - a[ax]) / (b[ax] - a[ax]), q = [a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])];
+          q[ax] = lim; out.push(q);
+        }
+      }
+      qs = out;
+    });
+    return qs;
+  }
+  function chemin(polys){
+    var d = "";
+    polys.forEach(function(p){ p.forEach(function(ring){
+      var brut = ring.map(px);
+      if(brut.length > 1 && brut[0][0] === brut[brut.length - 1][0] && brut[0][1] === brut[brut.length - 1][1]) brut.pop();
+      var qs = [], s = "";
+      rogner(brut).forEach(function(q){
+        q = [Math.round(q[0] * 2) / 2, Math.round(q[1] * 2) / 2];
+        var av = qs[qs.length - 1]; if(av && av[0] === q[0] && av[1] === q[1]) return; qs.push(q);
+      });
+      if(qs.length < 3) return;
+      qs.forEach(function(q){ s += (s ? "L" : "M") + q[0] + " " + q[1]; });
+      d += s + "Z";
+    }); });
+    return d;
+  }
+  var vue = [lon0 - demiL / KX, lat0 - demiH / KY, lon0 + demiL / KX, lat0 + demiH / KY];
+  var fond = "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2" +
+    "&STYLES=&CRS=EPSG:4326&BBOX=" + [vue[1], vue[0], vue[3], vue[2]].join(",") + "&WIDTH=" + (W * 2) + "&HEIGHT=" + (H * 2) + "&FORMAT=image/png";
+  /* un tracé par polygone : deux polygones qui se recouvrent s'additionnent, ils ne se creusent pas l'un l'autre */
+  var dP = chemin(polysDe(geom)), aplats = "", traits = "", commun = "";
+  zones.forEach(function(z){
+    z.polys.forEach(function(p){
+      if(!p[0] || !boitesSeCroisent(boite([p[0]]), vue)) return;
+      var d = chemin([p]); if(!d) return;
+      aplats += '<path d="' + d + '" fill-rule="evenodd"/>';
+      traits += '<path d="' + d + '"/>';
+    });
+    /* partie commune : les cases mêmes du sondage qui donne la part de surface */
+    ((z.rec && z.rec.bandes) || []).forEach(function(b){
+      var a = px([b[0], b[3]]), c2 = px([b[2], b[1]]);
+      commun += '<rect x="' + (Math.round(a[0] * 10) / 10) + '" y="' + (Math.round(a[1] * 10) / 10) + '" width="' + (Math.round((c2[0] - a[0]) * 10) / 10 + 0.3) +
+                '" height="' + (Math.round((c2[1] - a[1]) * 10) / 10 + 0.3) + '"/>';
+    });
+  });
+  var couches = '<g fill="#6B3FA0" opacity=".26">' + aplats + '</g><g fill="none" stroke="#6B3FA0" stroke-width="1.4">' + traits + '</g>';
+  /* échelle graphique : une longueur ronde, proche du cinquième de la largeur */
+  var rondes = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000], cible = 2 * demiL / 5, lg = rondes[0];
+  rondes.forEach(function(r){ if(r <= cible) lg = r; });
+  var lpx = lg * ech, ex = 18, ey = H - 18;
+  return '<svg class="carte-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
+      L("Carte de la parcelle et du périmètre", "Map of the plot and the perimeter") + '">' +
+    '<rect width="' + W + '" height="' + H + '" fill="#EEF1F4"/>' +
+    '<image href="' + esc(fond) + '" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none" opacity=".85"/>' +
+    couches +
+    '<g fill="#A01040" fill-opacity=".5">' + commun + '</g>' +
+    '<path d="' + dP + '" fill="none" fill-rule="evenodd" stroke="#A01040" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<rect x="' + (ex - 8) + '" y="' + (ey - 24) + '" width="' + (lpx + 16) + '" height="34" rx="4" fill="#fff" fill-opacity=".9"/>' +
+    '<rect x="' + ex + '" y="' + (ey - 6) + '" width="' + (lpx / 2) + '" height="6" fill="#0F2238"/>' +
+    '<rect x="' + (ex + lpx / 2) + '" y="' + (ey - 6) + '" width="' + (lpx / 2) + '" height="6" fill="#fff" stroke="#0F2238" stroke-width="1"/>' +
+    '<rect x="' + ex + '" y="' + (ey - 6) + '" width="' + lpx + '" height="6" fill="none" stroke="#0F2238" stroke-width="1"/>' +
+    '<text x="' + ex + '" y="' + (ey - 11) + '" font-size="11" font-family="Segoe UI,Arial,sans-serif" fill="#0F2238">0</text>' +
+    '<text x="' + (ex + lpx) + '" y="' + (ey - 11) + '" font-size="11" font-family="Segoe UI,Arial,sans-serif" fill="#0F2238" text-anchor="end">' + (lg >= 1000 ? (lg / 1000) + " km" : lg + " m") + '</text>' +
+    '<g transform="translate(' + (W - 30) + ',32)"><circle r="17" fill="#fff" fill-opacity=".9"/><path d="M0 -12 L5 6 L0 2 L-5 6 Z" fill="#0F2238"/><text y="15" font-size="9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#0F2238">N</text></g>' +
+    '</svg>';
+}
+function blocCartes(c){
+  var h = "";
+  (c.biens || []).forEach(function(b){
+    var g = (c.geo || {})[b]; if(!g || g.etat !== "ok" || !g.geom) return;
+    function cadre(titre, zones, lignes, source){
+      h += '<figure class="carte"><figcaption><b>' + esc(titre) + '</b> — ' + L("parcelle ", "plot ") + esc(b) + '</figcaption>' +
+        carteSvg(g.geom, zones) +
+        '<div class="carte-leg"><span><i class="lg-p"></i>' + L("Parcelle", "Plot") + '</span>' +
+        '<span><i class="lg-z"></i>' + L("Périmètre", "Perimeter") + '</span>' +
+        '<span><i class="lg-x"></i>' + L("Partie de la parcelle dans le périmètre", "Part of the plot within the perimeter") + '</span></div>' +
+        '<div class="carte-txt">' + lignes.map(esc).join("<br>") + '</div>' +
+        '<div class="carte-src">' + esc(source) + L(" Données extraites le ", " Data extracted on ") + fr(todayISO()) +
+        L(". Fond de plan : IGN. Part de surface mesurée par sondage, donnée à titre indicatif.", ". Base map: IGN. Share of area measured by sampling, given as an indication.") + '</div></figure>';
+    }
+    if(g.old && g.old.length && g.oldPolys && g.oldPolys.length){
+      var o = g.old[0];
+      cadre(L("Débroussaillement", "Brush clearing"), [{ polys:g.oldPolys, rec:g.oldPct }],
+        [L("Parcelle concernée ", "Plot concerned ") + partTxt(g.oldPct) + "."],
+        L("Source : couche nationale « Débroussaillement » de l'IGN", "Source: IGN national “Débroussaillement” layer") +
+        (o.dat_ap_old ? L(", zonage du département approuvé le ", ", département zoning approved on ") + o.dat_ap_old : "") +
+        (o.source ? " (" + o.source + ")" : "") + ".");
+    }
+    if(g.peb && g.peb.length){
+      var parNom = {};
+      g.peb.forEach(function(z){ var k = (z.nom || z.oaci || "") + "|" + (z.date || ""); (parNom[k] = parNom[k] || []).push(z); });
+      Object.keys(parNom).forEach(function(k){
+        var zs = parNom[k].slice().sort(function(x, y){ return String(x.zone).localeCompare(String(y.zone)); });
+        cadre(L("Bruit des aéroports", "Airport noise"), zs.map(function(z){ return { polys:z.polys || [], rec:z.pct }; }),
+          zs.map(function(z){ return L("Zone ", "Zone ") + (z.zone || "?") + L(" : parcelle concernée ", ": plot concerned ") + partTxt(z.pct) + "."; }),
+          L("Source : plans d'exposition au bruit (DGAC), aérodrome ", "Source: noise exposure plans (DGAC), aerodrome ") + (zs[0].nom || zs[0].oaci || "—") +
+          (zs[0].date ? L(", plan du ", ", plan of ") + fr(zs[0].date) : "") +
+          L(". Tracé précis à une dizaine de mètres.", ". Outline accurate to about ten metres."));
+      });
+    }
+  });
+  return h ? '<div class="cartes"><h3>' + L("Cartes — parcelle et périmètre", "Maps — plot and perimeter") + '</h3>' + h + '</div>' : "";
+}
+
 /* Remplit c.geo[bien] = { etat, old:[…]|null, peb:[…]|null } pour toutes les parcelles saisies. */
 function collecte(suivi){
   var taches = [];
@@ -696,9 +893,19 @@ function collecte(suivi){
         var g = { etat:p.etat, old:null, peb:null };
         t.c.geo[t.b] = g;
         if(p.etat !== "ok") return;
+        g.geom = p.geom;
         return lireOld(p.geom).then(function(z){ g.old = z; }, function(){ g.old = null; })
+          .then(function(){
+            if(!g.old || !g.old.length) return;
+            return lireOldTrace(p.geom).then(function(polys){
+              g.oldPolys = polys; g.oldPct = recouvrement(p.geom, polys);
+            }, function(){ g.oldPolys = null; });
+          })
           .then(function(){ return lirePeb(p.geom); })
-          .then(function(z){ g.peb = z; }, function(){ g.peb = null; });
+          .then(function(z){
+            g.peb = z;
+            z.forEach(function(zn){ zn.polys = polysDe(zn.geom); zn.pct = recouvrement(p.geom, zn.polys); });
+          }, function(){ g.peb = null; });
       });
     });
   }, Promise.resolve());
@@ -753,14 +960,15 @@ function pointsVigilance(c, t, m){
     if(g.old === null) sansOld.push(b);
     else if(g.old.length){
       var k = g.old[0].dat_ap_old || "";
-      (old[k] = old[k] || []).push(b);
+      (old[k] = old[k] || []).push(b + (g.oldPolys ? " (" + partTxt(g.oldPct) + ")" : ""));
     }
     if(g.peb === null) sansPeb.push(b);
     else g.peb.forEach(function(z){
       var k2 = (z.nom || z.oaci || "") + "|" + (z.date || "");
       peb[k2] = peb[k2] || { nom:z.nom || z.oaci, date:z.date, lignes:{} };
       (peb[k2].lignes[z.zone || "?"] = peb[k2].lignes[z.zone || "?"] || []);
-      if(peb[k2].lignes[z.zone || "?"].indexOf(b) < 0) peb[k2].lignes[z.zone || "?"].push(b);
+      var bz = b + (z.polys ? " (" + partTxt(z.pct) + ")" : "");
+      if(peb[k2].lignes[z.zone || "?"].indexOf(bz) < 0) peb[k2].lignes[z.zone || "?"].push(bz);
     });
   });
   Object.keys(old).forEach(function(k){
@@ -948,6 +1156,7 @@ function build(){
       esc(red) + '<br>' + L("Établi le ", "Drawn up on ") + fr(todayISO()) + '</div></div>' +
 
       blocVigilance(x.pts) +
+      blocCartes(c) +
 
       '<div class="sheet-body' + (actifs.length > 1 ? " double" : "") + '">' +
         actifs.map(function(a){
@@ -2482,6 +2691,23 @@ applyScope();
   .bar #back,.bar #btnArr,.bar #print{color:var(--encre);border-color:var(--bord)}
   .bar #back:hover,.bar #btnArr:hover,.bar #print:hover{background:var(--grisclair)}
   @media screen{.sheet{border-radius:12px;border-color:var(--filet)}}
+  /* 01/01/2027 (JFD, piste 4) : cartes parcelle / périmètre */
+  .cartes{margin:0 0 18px}
+  .cartes h3{margin:0 0 8px;font-size:15px;color:var(--nuit);border-bottom:1px solid var(--trait);padding-bottom:4px}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+  .cartes h3{grid-column:1/-1}
+  figure.carte{margin:0;break-inside:avoid;page-break-inside:avoid}
+  figure.carte figcaption{font-size:12.5px;margin-bottom:5px;color:var(--nuit)}
+  .carte-svg{display:block;width:100%;height:auto;border:1px solid var(--trait);background:#EEF1F4}
+  .carte-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;margin-top:6px;color:var(--nuit)}
+  .carte-leg span{display:inline-flex;align-items:center;gap:6px}
+  .carte-leg i{display:inline-block;width:20px;height:12px;flex:none}
+  .carte-leg .lg-p{border:2.5px solid #A01040}
+  .carte-leg .lg-z{background:rgba(107,63,160,.28);border:1.5px solid #6B3FA0}
+  .carte-leg .lg-x{background:rgba(160,16,64,.5);border:2.5px solid #A01040}
+  .carte-txt{font-size:12.5px;margin-top:6px;color:var(--nuit);font-weight:600}
+  .carte-src{font-size:10.5px;color:var(--gris);margin-top:4px;line-height:1.4}
+  @media print{.carte-svg,.carte-leg i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <div id="fidal-intro" hidden aria-hidden="true"><div class="fi-nom">XYLO</div><div class="fi-trait"></div><div class="fi-sous">FIDAL Notaires</div></div>
 <script>
