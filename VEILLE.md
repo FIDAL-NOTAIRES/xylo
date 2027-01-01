@@ -2,6 +2,12 @@
 
 Écrit automatiquement par `/api/veille`. Le plus récent en tête.
 
+## 01/01/2027 — aucun écart
+
+Moisson en 15.8 s · 25 départements, 8797 communes classées · 32 valeur(s) non arbitrée(s).
+
+Rien à signaler.
+
 ## 31/12/2026 — aucun écart
 
 Moisson en 17.6 s · 25 départements, 8797 communes classées · 32 valeur(s) non arbitrée(s).
