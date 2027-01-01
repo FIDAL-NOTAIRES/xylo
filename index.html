@@ -147,88 +147,231 @@ tbody tr:nth-child(even){background:#FAFBFC}
   @page{size:A4;margin:14mm}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ---------- 01/01/2027 (JFD) — SAISIE COMMUNE à TRAVAUX, URBA et XYLO, couleur BLEU CANARD (proposition 2 retenue) ; bandeau-carte
+     FIDAL / NOTAIRES au format VITIS. Le canard de la charte (#33838B) sert aux filets ; le texte et les boutons prennent un canard
+     foncé (#256A71, contraste 6,2 sur blanc). Les feuilles et les documents ne sont pas touchés. ---------- */
+  :root{--canardf:#256A71;--teinte:#E6F2F3;--bord:#8C96A1;--encre:#1B1F24;--grisbleu:#5C6670;--filet:#DADFE4;--grisclair:#F4F5F7;--carmin:#A01040}
+  header.tete{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;width:min(1060px,calc(100% - 40px));margin:20px auto 18px;background:#fff;color:var(--encre);
+    border:1px solid var(--filet);border-bottom:3px solid var(--canard);border-radius:14px;padding:18px 26px}
+  .tete .marque{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+  .tete .marque .fidal{font:400 27px/1 Georgia,"Times New Roman",serif;letter-spacing:1px;color:var(--encre)}
+  .tete .marque .oblique{font:300 34px/1 Georgia,serif;color:#D4AF6A;transform:translateY(2px)}
+  .tete .marque .notaires{font:500 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:2.6px;color:var(--encre)}
+  .tete .titre{flex:1 1 260px;min-width:0;padding-left:22px;border-left:1px solid var(--filet)}
+  header.tete h1{margin:0;font:400 32px/1.05 Georgia,"Times New Roman",serif;letter-spacing:1px;color:var(--canardf)}
+  .tete .titre small{display:block;margin-top:7px;color:var(--grisbleu);font:500 11.5px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+  header.tete .picto{width:50px;height:50px;flex:none;color:var(--canardf)}
+  #builder{padding:0;max-width:none;width:min(1060px,calc(100% - 40px));margin:0 auto 40px}
+  .saisie,#saisie-repliee{background:#fff;border:1px solid var(--filet);border-radius:12px;padding:20px 22px;margin-bottom:16px;color:var(--encre)}
+  #saisie-repliee{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 18px}
+  #saisie-repliee[hidden]{display:none}
+  #saisie-resume{flex:1;min-width:220px;font-size:15px}
+  .tetesaisie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px}
+  .tetesaisie.debut{justify-content:flex-start;margin-bottom:12px}
+  .tetesaisie h2{margin:0;font:600 20px Georgia,"Times New Roman",serif;color:var(--canardf)}
+  .onglets{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:var(--grisclair);border-radius:12px}
+  .onglet{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--encre);font:600 15px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+  .onglet:hover{background:#e6eaee}
+  .onglet.actif,.onglet.actif:hover{background:var(--canardf);color:#fff}
+  .panneau[hidden]{display:none}
+  .saisie label{text-transform:none;letter-spacing:0}
+  .saisie .ligne{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px;margin-bottom:8px}
+  .saisie .champ{display:flex;flex-direction:column;gap:4px}
+  .saisie .champ label{font-size:14px;font-weight:600;color:var(--encre)}
+  .saisie .champ input{height:46px;border:1px solid var(--bord);border-radius:10px;padding:0 12px;font-size:16px;color:var(--encre);background:#fff;box-shadow:none}
+  .saisie .champ input::placeholder,#colle::placeholder{color:var(--grisbleu)}
+  .saisie .champcommune{position:relative;flex:3 1 300px;min-width:0}
+  .saisie .champadresse{flex:1 1 420px}
+  .saisie #commune,.saisie #adr{width:100%}
+  .saisie .sec{width:110px;text-transform:uppercase} .saisie .num{width:130px}
+  .saisie input:focus-visible,.saisie button:focus-visible,.saisie summary:focus-visible,.saisie textarea:focus-visible,#saisie-repliee button:focus-visible{outline:2px solid var(--canardf);outline-offset:2px}
+  .suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--canardf);border-top:none;border-radius:0 0 10px 10px;box-shadow:0 6px 14px rgba(15,34,56,.15);z-index:1200;max-height:240px;overflow-y:auto;display:none}
+  .suggestions div{padding:9px 12px;cursor:pointer;font-size:14px;border-top:1px solid #eef1f4}
+  .suggestions div:first-child{border-top:none}
+  .suggestions div:hover{background:var(--teinte)}
+  .suggestions .cp{color:var(--grisbleu);font-size:12px}
+  .suggestions .insee{float:right;color:var(--canardf);font-size:12px;font-weight:600}
+  .saisie button.secondaire,#saisie-repliee button.secondaire{min-height:46px;background:#fff;color:var(--canardf);border:1px solid var(--canardf);border-radius:10px;padding:0 18px;font-size:15px;font-weight:600}
+  .saisie button.secondaire:hover,#saisie-repliee button.secondaire:hover{background:var(--teinte)}
+  .saisie button.secondaire.carre{width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .saisie button.secondaire.carre.ecoute{background:var(--canardf);color:#fff}
+  .saisie button.secondaire.carre:disabled{opacity:.45;cursor:not-allowed}
+  .saisie button.secondaire.neutre{color:var(--encre);border-color:var(--bord)}
+  .saisie button.secondaire.neutre:hover{background:var(--grisclair)}
+  .saisie button.principal{min-height:50px;background:var(--canardf);color:#fff;border:0;border-radius:10px;padding:0 30px;font-size:17px;font-weight:700}
+  .saisie button.principal:hover{background:#1f5a60}
+  .saisie button.principal:disabled{background:#9DB9BC;cursor:not-allowed}
+  .saisie .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .saisie .actions.fin{justify-content:space-between;align-items:center;margin-top:14px}
+  #communeInfo,#adrInfo,#depotInfo{font-size:14px;min-height:20px;margin:2px 0 6px}
+  .saisie .ok{color:#1F7A4D;font-weight:700} .saisie .ko{color:var(--carmin);font-weight:700}
+  .saisie .aide{display:block;font-size:13.5px;color:var(--grisbleu);margin:4px 0 8px}
+  details.coller{margin-top:4px}
+  details.coller > summary{cursor:pointer;font-weight:600;color:var(--canardf);min-height:28px}
+  #colle{width:100%;min-height:96px;border:1px solid var(--bord);border-radius:10px;padding:10px 12px;font:15px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:#fff;color:var(--encre);resize:vertical}
+  .zonedrop{border-color:var(--canardf)!important;background:var(--teinte)!important}
+  .depot{border:1.5px dashed var(--canardf);background:var(--teinte);border-radius:12px;padding:26px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--canardf)}
+  .depot.zonedrop{background:#d3e9eb!important}
+  .depot-titre{font:600 19px Georgia,"Times New Roman",serif}
+  .depot-texte{font-size:14.5px;color:var(--encre);max-width:640px}
+  #depotInfo{margin-top:10px}
+  .compteur{min-width:28px;height:28px;padding:0 9px;border-radius:14px;background:var(--canardf);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .listevide{padding:16px;border:1px dashed var(--bord);border-radius:10px;font-size:15px;color:var(--encre)}
+  .listevide[hidden]{display:none}
+  .tliste{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:15px}
+  .tliste td{padding:6px 12px;border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);background:#fff;vertical-align:middle}
+  .tliste td:first-child{border-left:1px solid var(--filet);border-radius:10px 0 0 10px;padding-left:16px;font-weight:600;color:var(--encre)}
+  .tliste td:last-child{border-right:1px solid var(--filet);border-radius:0 10px 10px 0;width:56px;text-align:right;padding-right:6px}
+  .tliste .insee{font-weight:400;color:var(--grisbleu)}
+  .tliste .refs{display:inline-block;padding:3px 12px;border-radius:8px;background:var(--teinte);color:var(--encre);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tliste .origine{font-size:14px;color:var(--encre)}
+  .tliste .st-ok{color:#1F7A4D;font-weight:700;white-space:nowrap}
+  .tliste td.st-erreur,.tliste td.st-attente{max-width:340px}
+  .tliste .st-attente{color:var(--grisbleu)}
+  .tliste .st-erreur{color:var(--carmin);font-weight:600;font-size:14px}
+  .tliste button.suppr{width:44px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--encre);font-size:18px;cursor:pointer}
+  .tliste button.suppr:hover{background:var(--grisclair)}
+  .compteliste{font-size:14px;color:var(--grisbleu);margin-top:2px}
+  .saisie .ligne.edition .champ{flex:1 1 180px}
+  .saisie .ligne.edition input,.saisie .ligne.edition select{width:100%}
+  .saisie .champ select{height:46px;border:1px solid var(--bord);border-radius:10px;padding:0 12px;font-size:16px;color:var(--encre);background:#fff}
+  .saisie textarea{font-size:15px}
+  .notexylo{margin:0 0 8px;background:var(--teinte);border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--encre)}
+  .saisie .warn{margin-top:10px}
+  .saisie button.ghost{min-height:46px;border-radius:10px}
+  #refEtat{margin-top:10px}
+  /* barre des feuilles : les deux boutons clairs étaient écrits en bleu nuit sur le fond bleu nuit */
+  .bar button.ghost{color:#fff;border-color:#5C7089}
+  .bar button.ghost:hover{background:#1C3554}
+  @media (max-width:640px){
+    header.tete{padding:16px 18px;gap:10px 14px}
+    .tete .marque{width:100%}
+    .tete .titre{border-left:0;padding-left:0;flex-basis:100%}
+    header.tete h1{font-size:27px}
+    header.tete .picto{display:none}
+    .tliste,.tliste tbody,.tliste tr,.tliste td{display:block;width:auto}
+    .tliste tr{border:1px solid var(--filet);border-radius:10px;margin-bottom:8px;padding:6px 8px;position:relative;background:#fff}
+    .tliste td,.tliste td:first-child,.tliste td:last-child{border:0;padding:3px 6px;border-radius:0}
+    .tliste td:last-child{position:absolute;top:2px;right:2px;width:auto}
+    .tliste td:first-child{padding-right:50px}
+    .saisie button.principal{flex:1 1 100%}
+  }
 </style>
   <script src="https://connexion-omega.vercel.app/bandeau.js" defer></script>
 </head>
 <body>
 
-<header>
-  <h1>XYLO</h1>
-  <div class="sub">Termites &amp; mérule — situation communale et parcellaire · FIDAL Notaires Paris</div>
+<header class="tete">
+  <div class="marque" aria-label="FIDAL Notaires"><span class="fidal">FIDAL</span><span class="oblique">/</span><span class="notaires">NOTAIRES</span></div>
+  <div class="titre"><h1>XYLO</h1><small class="sub">Termites &amp; mérule — situation communale et parcellaire</small></div>
+  <svg class="picto" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="30" rx="7" ry="10"/><circle cx="24" cy="14" r="5"/><path d="M21 10 16 5"/><path d="M27 10l5-5"/><path d="M17 26 8 22"/><path d="M31 26l9-4"/><path d="M17 33l-9 3"/><path d="M31 33l9 3"/></svg>
 </header>
 
+<!-- 01/01/2027 (JFD) — SAISIE COMMUNE à TRAVAUX, URBA et XYLO : trois onglets qui alimentent UNE liste, puis un seul bouton.
+     Particularité de XYLO : la commune seule est une ligne possible. -->
 <div class="wrap" id="builder">
-
-  <div class="panel">
-    <h2>1 · Communes</h2>
-    <div class="tabs">
-      <button class="on" data-tab="saisie">Saisie assistée</button>
-      <button data-tab="liste">Coller une liste</button>
-      <button data-tab="extrait">Extrait modèle 1</button>
-    </div>
-
-    <div id="tab-saisie">
-      <label for="q">Commune ou code INSEE</label>
-      <div class="ac">
-        <input id="q" autocomplete="off" placeholder="Le Mans, 72181, Villeneuve-d'Ascq…">
-        <ul id="sugg" hidden></ul>
+  <section class="saisie" id="cartesaisie">
+    <div class="tetesaisie">
+      <h2>Communes et parcelles à analyser</h2>
+      <div class="onglets" role="group" aria-label="Mode de saisie">
+        <button type="button" class="onglet actif" data-onglet="refs" aria-pressed="true">Références cadastrales</button>
+        <button type="button" class="onglet" data-onglet="adresse" aria-pressed="false">Adresse</button>
+        <button type="button" class="onglet" data-onglet="releve" aria-pressed="false">Relevé de propriété</button>
       </div>
-      <div class="hint">Recherche sur le référentiel national des communes (geo.api.gouv.fr).</div>
     </div>
 
-    <div id="tab-liste" hidden>
-      <label for="bulk">Une commune par ligne — nom, code INSEE ou « nom (code postal) »</label>
-      <textarea id="bulk" placeholder="72181&#10;Villeneuve-d'Ascq&#10;Marcq-en-Barœul"></textarea>
-      <div style="margin-top:10px"><button id="bulkGo">Ajouter ces communes</button></div>
+    <div class="panneau" id="pan-refs">
+      <div class="ligne">
+        <div class="champ champcommune">
+          <label for="commune">Commune ou code postal</label>
+          <input id="commune" placeholder="Blagnac ou 31700" autocomplete="off">
+          <div class="suggestions" id="suggestions"></div>
+        </div>
+        <div class="champ"><label for="sec1">Section</label><input id="sec1" class="sec" placeholder="BY" maxlength="3"></div>
+        <div class="champ"><label for="num1">N° de parcelle</label><input id="num1" class="num" placeholder="25" maxlength="5"></div>
+        <div class="champ"><button class="secondaire" id="ajouterListe" type="button">+ Ajouter à la liste</button></div>
+      </div>
+      <div id="communeInfo"></div>
+      <p class="notexylo">La commune seule suffit pour les termites et la mérule : laissez la section et le numéro vides. Ajoutez-les pour lire aussi le débroussaillement et le bruit des aéroports, qui se lisent parcelle par parcelle.</p>
+      <details class="coller" id="carteimport">
+        <summary>Coller une liste de communes ou de parcelles</summary>
+        <label class="aide" for="colle">Une ligne par commune ou par parcelle : commune ou code INSEE, puis, pour une parcelle, section et numéro. Une ligne « section numéro » sans commune reprend celle de la ligne précédente. Séparateurs : tabulation (Excel), point-virgule, virgule, espaces.</label>
+        <textarea id="colle" placeholder="72181&#10;Villeneuve-d'Ascq&#10;Blagnac ; BY ; 25&#10;BY 26   ← sans commune : reprend celle de la ligne précédente"></textarea>
+        <div class="actions"><button class="secondaire" id="importer" type="button">Importer la liste</button></div>
+      </details>
     </div>
 
-    <div id="tab-extrait" hidden>
-      <label for="raw">Coller le texte d'un extrait de matrice cadastrale (modèle 1)</label>
-      <textarea id="raw" placeholder="Collez ici le contenu texte de l'extrait…"></textarea>
-      <div style="margin-top:10px"><button id="rawGo">Extraire commune et parcelles</button></div>
-      <div class="hint">Reconnaît la ligne commune (code INSEE + libellé) et les désignations
-        parcellaires de forme « préfixe section numéro ».</div>
+    <div class="panneau" id="pan-adresse" hidden>
+      <div class="ligne">
+        <div class="champ champcommune champadresse">
+          <label for="adr">Adresse et commune</label>
+          <input id="adr" placeholder="63 rue de Paris, La Madeleine" autocomplete="off">
+          <div class="suggestions" id="adrSugg"></div>
+        </div>
+        <div class="champ"><button class="secondaire carre" id="adrMic" type="button" aria-label="Dicter l'adresse" title="Dicter l'adresse">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        </button></div>
+        <div class="champ"><button class="secondaire" id="adrAjouter" type="button">+ Ajouter à la liste</button></div>
+      </div>
+      <div id="adrInfo" role="status"></div>
+      <div class="aide">La parcelle est retrouvée au cadastre à partir de l'adresse, puis ajoutée à la liste avec ses références. Contrôlez-la dans la liste : une adresse peut désigner la parcelle voisine.</div>
     </div>
-  </div>
 
-  <div class="panel">
-    <h2>2 · Parcelles et unités foncières</h2>
-    <div id="list"></div>
-    <div class="hint" id="empty">Aucune commune retenue pour l'instant.</div>
-  </div>
+    <div class="panneau" id="pan-releve" hidden>
+      <div class="depot" id="depot">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M12 17v-6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg>
+        <div class="depot-titre">Déposez le relevé de propriété</div>
+        <div class="depot-texte">Extrait cadastral modèle 1, en PDF ou en image. Les communes et les parcelles sont lues, vérifiées au cadastre, puis ajoutées à la liste.</div>
+        <button class="secondaire" id="depotChoisir" type="button">Choisir un fichier</button>
+        <input type="file" id="depotFichier" accept=".pdf,image/*,.txt" multiple hidden>
+      </div>
+      <div id="depotInfo" role="status"></div>
+      <div class="aide">Un PDF numérique est lu directement. Une image ou un PDF numérisé passe par une lecture optique, plus lente et moins sûre. Si le document ne nomme pas sa commune, choisissez-la d'abord dans l'onglet « Références cadastrales ». Vous pouvez aussi coller le texte de l'extrait dans « Coller une liste ».</div>
+    </div>
+  </section>
 
-  <div class="panel">
-    <h2>3 · Édition</h2>
-    <div class="row">
-      <div><label for="dossier">Dossier</label><input id="dossier" placeholder="101569402"></div>
-      <div><label for="redacteur">Rédacteur</label><input id="redacteur" value="FIDAL Notaires Paris"></div>
-      <div><label for="risque">Risques traités</label>
+  <section class="saisie" id="cartelist">
+    <div class="tetesaisie debut">
+      <h2>Liste</h2><span class="compteur" id="compteur">0</span>
+    </div>
+    <div class="listevide" id="listevide">La liste est vide. Ajoutez une commune ou une parcelle par l'un des trois onglets.</div>
+    <table class="tliste" id="tliste"></table>
+    <div class="compteliste" id="compteliste"></div>
+  </section>
+
+  <section class="saisie" id="carteedition">
+    <div class="tetesaisie debut"><h2>Édition</h2></div>
+    <div class="ligne edition">
+      <div class="champ"><label for="dossier">Dossier</label><input id="dossier" placeholder="101569402"></div>
+      <div class="champ"><label for="redacteur">Rédacteur</label><input id="redacteur" value="FIDAL Notaires Paris"></div>
+      <div class="champ"><label for="risque">Risques traités</label>
         <select id="risque">
           <option value="tm">Termites et mérule</option>
           <option value="t">Termites seuls</option>
           <option value="m">Mérule seule</option>
         </select>
       </div>
-      <div><label for="langue">Langue de la fiche</label>
+      <div class="champ"><label for="langue">Langue de la fiche</label>
         <select id="langue">
           <option value="fr">Français</option>
           <option value="en">English</option>
         </select>
       </div>
     </div>
-    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-      <button id="gen">Établir les feuilles</button>
-      <button class="ghost" id="reset">Tout effacer</button>
+    <div class="actions fin">
+      <button class="secondaire neutre" id="vider" type="button">Tout effacer</button>
       <button class="ghost" id="refBtn" hidden>Charger xylo-referentiel.json</button>
       <input type="file" id="refFic" accept=".json,application/json" hidden>
+      <button class="principal" id="lancer" type="button" disabled>Lancer l'analyse</button>
     </div>
-    <div class="hint" id="refEtat">Référentiel : amorce seule.</div>
+    <div class="aide" id="refEtat">Référentiel : amorce seule.</div>
     <div class="warn">
       Le référentiel embarqué est une amorce. Toute commune non couverte ressort en
       <strong>« à vérifier »</strong> et jamais en « non classé » : l'outil ne certifie pas
       une absence d'arrêté qu'il n'a pas contrôlée.
     </div>
-  </div>
+  </section>
 </div>
 
 <div class="bar" id="bar" style="display:none">
@@ -239,6 +382,7 @@ tbody tr:nth-child(even){background:#FAFBFC}
 </div>
 <div class="wrap" id="sheets"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="xylo-moteur.js"></script>
 <script src="arretes-map.js"></script>
 <script>
@@ -315,7 +459,7 @@ var TITRES = { t:"Termites", m:"Mérule", tm:"Termites &amp; mérule" };
 function applyScope(){
   document.getElementById("risque").value = SCOPE;
   document.querySelector("header .sub").innerHTML =
-    TITRES[SCOPE] + " — situation communale et parcellaire · FIDAL Notaires Paris";
+    TITRES[SCOPE] + " — situation communale et parcellaire";
   document.title = "XYLO — " + TITRES[SCOPE].replace("&amp;","&");
 }
 function wantT(){ return SCOPE.indexOf("t") >= 0; }
@@ -354,144 +498,9 @@ function mapApi(o){
     lat:o.centre ? o.centre.coordinates[1] : null };
 }
 
-/* ---- autocomplete ---- */
-var q = document.getElementById("q"), sugg = document.getElementById("sugg");
-var acItems = [], acSel = -1, acTimer = null;
-
-q.addEventListener("input", function(){
-  clearTimeout(acTimer);
-  var v = q.value.trim();
-  if(v.length < 2){ hideAc(); return; }
-  acTimer = setTimeout(function(){
-    lookup(v).then(function(list){
-      acItems = list.map(mapApi); acSel = -1; drawAc();
-    });
-  }, 220);
-});
-q.addEventListener("keydown", function(e){
-  if(sugg.hidden) return;
-  if(e.key==="ArrowDown"){ acSel=Math.min(acSel+1,acItems.length-1); drawAc(); e.preventDefault(); }
-  else if(e.key==="ArrowUp"){ acSel=Math.max(acSel-1,0); drawAc(); e.preventDefault(); }
-  else if(e.key==="Enter"){ if(acSel>=0){ pick(acItems[acSel]); e.preventDefault(); } }
-  else if(e.key==="Escape"){ hideAc(); }
-});
-document.addEventListener("click", function(e){
-  if(!sugg.contains(e.target) && e.target!==q) hideAc();
-});
-function hideAc(){ sugg.hidden = true; sugg.innerHTML = ""; }
-function drawAc(){
-  if(!acItems.length){ hideAc(); return; }
-  sugg.innerHTML = "";
-  acItems.forEach(function(it,i){
-    var li = document.createElement("li");
-    if(i===acSel) li.className = "sel";
-    li.innerHTML = esc(it.nom) + " <small>" + esc(it.insee) +
-                   (it.cp ? " · " + esc(it.cp) : "") + "</small>";
-    li.addEventListener("click", function(){ pick(it); });
-    sugg.appendChild(li);
-  });
-  sugg.hidden = false;
-}
-function pick(it){ addCommune(it); q.value = ""; hideAc(); }
-
-/* ---- onglets ---- */
-Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(b){
-  b.addEventListener("click", function(){
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(x){
-      x.classList.remove("on");
-    });
-    b.classList.add("on");
-    ["saisie","liste","extrait"].forEach(function(t){
-      document.getElementById("tab-"+t).hidden = (t !== b.dataset.tab);
-    });
-  });
-});
-
-/* ---- liste collée ---- */
-document.getElementById("bulkGo").addEventListener("click", function(){
-  var lines = document.getElementById("bulk").value.split(/\n+/)
-    .map(function(s){ return s.trim(); }).filter(Boolean);
-  (function next(i){
-    if(i >= lines.length){ document.getElementById("bulk").value = ""; return; }
-    lookup(lines[i].replace(/\s*\(.*\)\s*$/, "")).then(function(l){
-      if(l.length) addCommune(mapApi(l[0]));
-      next(i+1);
-    });
-  })(0);
-});
-
-/* ---- extrait modèle 1 ---- */
-document.getElementById("rawGo").addEventListener("click", function(){
-  var t = document.getElementById("raw").value;
-  var mi = t.match(/\b(\d{2}[0-9AB]\d{2})\b/);
-  var parcels = [];
-  var re = /\b([A-Z]{0,3})\s*([A-Z]{1,2})\s+(\d{1,4})\b/g, m;
-  while((m = re.exec(t)) !== null){
-    parcels.push(((m[1]||"") + " " + m[2] + " " + m[3]).trim());
-  }
-  parcels = parcels.filter(function(v,i,a){ return a.indexOf(v)===i; }).slice(0,60);
-  if(!mi){ alert("Code INSEE introuvable dans le texte collé."); return; }
-  lookup(mi[1]).then(function(l){
-    if(!l.length){ alert("Commune " + mi[1] + " inconnue."); return; }
-    var c = addCommune(mapApi(l[0]));
-    parcels.forEach(function(p){ if(c.biens.indexOf(p) < 0) c.biens.push(p); });
-    document.getElementById("raw").value = "";
-    render();
-  });
-});
-
-/* ---- rendu de la sélection ---- */
-function render(){
-  var host = document.getElementById("list");
-  host.innerHTML = "";
-  document.getElementById("empty").style.display = communes.length ? "none" : "block";
-  communes.forEach(function(c, idx){
-    var d = document.createElement("div");
-    d.className = "commune-card";
-    d.innerHTML =
-      '<div class="top"><div><span class="nom">' + esc(c.nom) + '</span> ' +
-      '<span class="insee">' + esc(c.insee) + (c.cp ? " · " + esc(c.cp) : "") + '</span></div>' +
-      '<button class="ghost mini" data-del="' + idx + '">Retirer</button></div>' +
-      '<div style="margin-top:9px;display:flex;gap:8px">' +
-      '<input placeholder="Parcelle ou unité foncière — ex. NL 113" data-in="' + idx + '">' +
-      '<button class="mini" data-add="' + idx + '">Ajouter</button></div>' +
-      '<div class="chips" data-chips="' + idx + '"></div>';
-    host.appendChild(d);
-    var chips = d.querySelector('[data-chips]');
-    c.biens.forEach(function(b, bi){
-      var s = document.createElement("span");
-      s.className = "chip";
-      s.innerHTML = esc(b) + ' <button data-rm="' + idx + ':' + bi + '" aria-label="Retirer">×</button>';
-      chips.appendChild(s);
-    });
-  });
-
-  Array.prototype.forEach.call(host.querySelectorAll("[data-add]"), function(b){
-    b.addEventListener("click", function(){
-      var i = +b.dataset.add;
-      var inp = host.querySelector('[data-in="' + i + '"]');
-      var v = inp.value.trim();
-      if(v && communes[i].biens.indexOf(v) < 0) communes[i].biens.push(v);
-      inp.value = ""; render();
-    });
-  });
-  Array.prototype.forEach.call(host.querySelectorAll("[data-in]"), function(inp){
-    inp.addEventListener("keydown", function(e){
-      if(e.key === "Enter"){
-        host.querySelector('[data-add="' + inp.dataset.in + '"]').click();
-      }
-    });
-  });
-  Array.prototype.forEach.call(host.querySelectorAll("[data-del]"), function(b){
-    b.addEventListener("click", function(){ communes.splice(+b.dataset.del,1); render(); });
-  });
-  Array.prototype.forEach.call(host.querySelectorAll("[data-rm]"), function(b){
-    b.addEventListener("click", function(){
-      var p = b.dataset.rm.split(":");
-      communes[+p[0]].biens.splice(+p[1],1); render();
-    });
-  });
-}
+/* 01/01/2027 — l'ancienne saisie (communes, puis désignation libre sous chaque commune) est remplacée par la saisie
+   commune, plus bas. */
+function render(){}
 
 /* ============================================================
    CARTE
@@ -676,7 +685,8 @@ function collecte(suivi){
   return taches.reduce(function(chaine, t){
     return chaine.then(function(){
       i++; if(suivi) suivi(i, taches.length);
-      return lireParcelle(t.c.insee, t.b).then(function(p){
+      /* la parcelle a déjà été lue au cadastre à la saisie : sa géométrie est reprise, sans seconde lecture */
+      return (t.c.geoms && t.c.geoms[t.b] ? Promise.resolve({ etat:"ok", geom:t.c.geoms[t.b] }) : lireParcelle(t.c.insee, t.b)).then(function(p){
         var g = { etat:p.etat, old:null, peb:null };
         t.c.geo[t.b] = g;
         if(p.etat !== "ok") return;
@@ -956,14 +966,13 @@ document.getElementById("risque").addEventListener("change", function(e){
   SCOPE = e.target.value;
   applyScope();
 });
-document.getElementById("gen").addEventListener("click", function(){
-  if(!communes.length){ alert("Ajoutez au moins une commune."); return; }
-  var btn = this, libelle = btn.textContent;
+function etablir(btn, apres){
+  if(!communes.length){ alert("Ajoutez au moins une commune."); if(apres) apres(); return; }
   btn.disabled = true;
   collecte(function(i, n){ btn.textContent = "Lecture des parcelles " + i + "/" + n + "…"; })
     .catch(function(){})
-    .then(function(){ btn.disabled = false; btn.textContent = libelle; build(); });
-});
+    .then(function(){ btn.disabled = false; build(); if(apres) apres(); window.scrollTo(0, 0); });
+}
 document.getElementById("back").addEventListener("click", function(){
   document.getElementById("sheets").style.display = "none";
   document.getElementById("bar").style.display = "none";
@@ -1126,12 +1135,733 @@ document.getElementById("btnArr").addEventListener("click", function(){
     fini();
   });
 });
-document.getElementById("reset").addEventListener("click", function(){
-  communes = []; render();
+
+/* ===================== SAISIE COMMUNE (01/01/2027, JFD : « la saisie est différente selon les trois outils ») =====================
+   Même bloc que TRAVAUX et URBA, dont le code est repris de TRAVAUX (dépôt travaux, efe2757) : trois onglets (références
+   cadastrales, adresse, relevé de propriété) qui alimentent UNE liste, puis « Lancer l'analyse ». Particularité de XYLO :
+   une ligne peut être une COMMUNE ENTIÈRE (termites et mérule se lisent à la commune). La désignation libre d'une unité
+   foncière est abandonnée (JFD, 01/01/2027) : chaque parcelle de la liste est vérifiée au cadastre. Au lancement, la liste
+   est rangée par commune dans l'état habituel de XYLO (communes / biens), puis les feuilles s'établissent comme avant. */
+(function(){
+const ech = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function qsCadastre(insee){
+  if (/^751(0[1-9]|1\d|20)$/.test(insee)) return 'code_insee=75056&code_arr=' + insee.slice(2);
+  if (/^6938[1-9]$/.test(insee))          return 'code_insee=69123&code_arr=' + insee.slice(2);
+  if (/^132(0[1-9]|1[0-6])$/.test(insee)) return 'code_insee=13055&code_arr=' + insee.slice(2);
+  return 'code_insee=' + insee;
+}
+const VILLES_A_ARRONDISSEMENTS = ['75056', '69123', '13055'];
+/* le référentiel des arrêtés connaît la ville entière (75056), pas ses arrondissements */
+function villeDe(insee){
+  if (/^751(0[1-9]|1\d|20)$/.test(insee)) return '75056';
+  if (/^6938[1-9]$/.test(insee)) return '69123';
+  if (/^132(0[1-9]|1[0-6])$/.test(insee)) return '13055';
+  return insee;
+}
+
+/* lecture large d'URBA (document qui n'est pas un extrait modèle 1) : « SECTION AB N° 12 » et couples « AB 12 » relevés
+   au fil du texte ; chaque référence est ensuite vérifiée au cadastre, une fausse lecture sort donc en erreur dans la liste */
+const STOP_LARGE = new Set(["LE","LA","LES","DE","DU","DES","ET","EN","AU","RUE","BIS","TER","M2","M3","KM","HA","CA","NO","NB","TVA","TTC","HT","ID","REF","SIRET","RCS","CP"]);
+async function lectureLarge(texte){
+  const U = " " + texte.toUpperCase().replace(/\u00A0/g, " ").replace(/[ \t]+/g, " ") + " ";
+  const vus = new Set(), refs = [];
+  const pousser = (s, n) => { s = (s || "").replace(/\s/g, ""); n = (n || "").replace(/^0+(?=\d)/, ""); if (!s || !n) return; const k = s + "-" + n; if (vus.has(k)) return; vus.add(k); refs.push({ section: s, numero: n }); };
+  let r; const re1 = /SECTION\s*[:\-]?\s*([0-9]{0,2}\s?[A-Z]{1,2})\s*(?:N[°ºO]\s*|PARCELLE\s*|NUM[ÉE]RO\s*)?(\d{1,4})\b/g;
+  while ((r = re1.exec(U))) pousser(r[1], r[2]);
+  const re2 = /(?:^|\s)([0-9]{0,2}[A-Z]{1,2})\s+(\d{1,4})(?=\s)/g;
+  while ((r = re2.exec(U))) { if (STOP_LARGE.has(r[1])) continue; pousser(r[1], r[2]); }
+  if (!refs.length) return false;
+  const devine = await devinerCommune(texte);
+  if (devine) cacheCommunes.set('i:' + devine.code, devine);
+  const insee = devine ? devine.code : (inseeChoisi || null);
+  refs.slice(0, 60).forEach(x => {
+    const rang = { insee, nomBrut: null, nom: devine ? devine.nom : (insee ? nomCommune : ''), prefixe: (devine && devine.prefixe) || (insee === inseeChoisi ? prefixeChoisi : null),
+                   section: x.section.replace(/^\d+/, ''), numero: x.numero, origine: 'Relevé de propriété (lecture large)',
+                   statut: insee ? 'attente' : 'erreur',
+                   msg: insee ? 'vérification au cadastre…' : 'commune non identifiée dans le document — la choisir dans l\'onglet « Références cadastrales » puis déposer de nouveau' };
+    ajouterRang(rang);
+    if (insee) { if (rang.nom) verifierParcelle(rang); else resoudreCommune(rang); }
+  });
+  return true;
+}
+
+/* ---------- 3. SAISIE — liste multi-communes (accroche large → validation fine) ---------- */
+
+const $ = id => document.getElementById(id);
+let inseeChoisi = null, nomCommune = '', prefixeChoisi = null;
+const LISTE = []; // { insee, nom, section, numero, statut:'ok'|'attente'|'erreur', msg }
+let idListe = 0;
+
+/* -- Autocomplétion de commune (onglet « Références cadastrales ») -- */
+let minuteur = null, suggestionsCourantes = [];
+
+async function choisirCommune(c){
+  if (c.ancienne) { // ancienne commune (fusion) : résolue vers la commune actuelle + préfixe cadastral
+    const r = await communeAncienne(c.ancienne.code);
+    if (!r) { $('communeInfo').innerHTML = '<span class="ko">✗ rattachement introuvable</span>'; if (window.signalerErreurTest) window.signalerErreurTest('rattachement introuvable'); return; }
+    inseeChoisi = r.code; nomCommune = r.nom; prefixeChoisi = r.prefixe;
+    $('commune').value = r.nom;
+    fermerSuggestions();
+    $('communeInfo').innerHTML = '<span class="ok">✓ ' + r.nom + '</span> — INSEE ' + r.code + ' · préfixe cadastral ' + r.prefixe;
+    return;
+  }
+  if (VILLES_A_ARRONDISSEMENTS.includes(c.code)) { // 21/12/2026 : Paris, Lyon, Marseille → l'arrondissement d'abord
+    try {
+      const ar = await (await fetch('https://geo.api.gouv.fr/communes?nom=' + encodeURIComponent(c.nom) +
+        '&type=arrondissement-municipal&fields=code,nom,codesPostaux&limit=30')).json();
+      const liste = (Array.isArray(ar) ? ar : []).filter(a => a.code !== c.code).sort((x, y) => x.code.localeCompare(y.code));
+      if (liste.length) { afficherSuggestions(liste); $('communeInfo').innerHTML = '<span class="ko">choisir l\'arrondissement</span>'; return; }
+    } catch(e) {}
+  }
+  inseeChoisi = c.code; nomCommune = c.nom; prefixeChoisi = null;
+  $('commune').value = c.nom;
+  fermerSuggestions();
+  $('communeInfo').innerHTML = '<span class="ok">✓ ' + c.nom + '</span> — INSEE ' + c.code +
+    (c.codesPostaux && c.codesPostaux.length ? ' · ' + c.codesPostaux[0] : '');
+}
+function fermerSuggestions(){ $('suggestions').style.display = 'none'; $('suggestions').innerHTML = ''; suggestionsCourantes = []; }
+function afficherSuggestions(cs){
+  suggestionsCourantes = cs;
+  $('suggestions').innerHTML = cs.map((c, i) =>
+    '<div data-i="' + i + '"><span class="insee">' + c.code + '</span>' + c.nom.replace(/[&<>"]/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x])) +
+    (c.codesPostaux && c.codesPostaux.length ? ' <span class="cp">(' + c.codesPostaux.slice(0,2).join(', ') + (c.codesPostaux.length > 2 ? '…' : '') + ')</span>' : '') + '</div>'
+  ).join('');
+  $('suggestions').style.display = 'block';
+  $('suggestions').querySelectorAll('div[data-i]').forEach(d => {
+    d.onmousedown = e => { e.preventDefault(); choisirCommune(suggestionsCourantes[+d.dataset.i]); };
+  });
+}
+
+// « paris 7 », « Paris 7e », « lyon 3ème », « marseille 1er » → code de l'arrondissement (75107, 69383, 13201) ; sinon null
+function codeArrondissementDemande(q){
+  const m = String(q || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    .match(/^(paris|lyon|marseille)\s*(\d{1,2})\s*(er|e|eme|ieme)?(\s+arr\w*)?$/);
+  if (!m) return null;
+  const n = +m[2], v = m[1];
+  if (v === 'paris') return n >= 1 && n <= 20 ? '751' + String(n).padStart(2, '0') : null;
+  if (v === 'lyon') return n >= 1 && n <= 9 ? '6938' + n : null;
+  return n >= 1 && n <= 16 ? '132' + String(n).padStart(2, '0') : null;
+}
+
+$('commune').addEventListener('input', () => {
+  clearTimeout(minuteur); inseeChoisi = null;
+  $('communeInfo').textContent = '';
+  const q = $('commune').value.trim();
+  if (q.length < 2) { fermerSuggestions(); return; }
+  minuteur = setTimeout(async () => {
+    try {
+      const parCP = /^\d{5}$/.test(q);
+      const url = 'https://geo.api.gouv.fr/communes?' +
+        (parCP ? 'codePostal=' + q : 'nom=' + encodeURIComponent(q) + '&boost=population') +
+        '&type=commune-actuelle,arrondissement-municipal&fields=code,nom,codesPostaux&limit=8';
+      let cs = await (await fetch(url)).json();
+      /* 28/12/2026 (JFD : « paris 7e » ne faisait pas sortir le 7e) : la recherche par nom rend les arrondissements par
+         population, huit au plus. Quand la saisie nomme la ville ET un numéro, l'arrondissement demandé est lu par son
+         code et placé en tête ; les autres propositions suivent. Rien n'est choisi d'office (« paris 1 » peut précéder « paris 15 »). */
+      const codeArr = parCP ? null : codeArrondissementDemande(q);
+      if (codeArr) {
+        try {
+          const r = await fetch('https://geo.api.gouv.fr/communes/' + codeArr + '?type=arrondissement-municipal&fields=code,nom,codesPostaux');
+          if (r.ok) { const a = await r.json(); if (a && a.code) cs = [a].concat((Array.isArray(cs) ? cs : []).filter(c => c.code !== a.code)).slice(0, 8); }
+        } catch(e) {}
+      }
+      // 21/12/2026 : « 75007 » → Paris 7e directement (la ville entière est écartée quand l'arrondissement est trouvé)
+      if (parCP && cs.some(c => !VILLES_A_ARRONDISSEMENTS.includes(c.code))) cs = cs.filter(c => !VILLES_A_ARRONDISSEMENTS.includes(c.code));
+      if (!cs.length && !parCP) { // pas de commune actuelle : chercher parmi les anciennes communes (fusions)
+        try {
+          const as = await (await fetch('https://geo.api.gouv.fr/communes_associees_deleguees?nom=' + encodeURIComponent(q) + '&fields=code,nom&limit=5')).json();
+          if (Array.isArray(as) && as.length) {
+            afficherSuggestions(as.slice(0, 5).map(a => ({ code: a.code, nom: a.nom + ' (ancienne commune)', ancienne: a })));
+            return;
+          }
+        } catch(e) {}
+      }
+      if (!cs.length) { fermerSuggestions(); $('communeInfo').innerHTML = '<span class="ko">✗ commune inconnue</span>'; return; }
+      if (cs.length === 1) { choisirCommune(cs[0]); return; }
+      afficherSuggestions(cs);
+    } catch { fermerSuggestions(); $('communeInfo').innerHTML = '<span class="ko">✗ service commune indisponible</span>'; }
+  }, 300);
+});
+$('commune').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && suggestionsCourantes.length) { e.preventDefault(); choisirCommune(suggestionsCourantes[0]); }
+  if (e.key === 'Escape') fermerSuggestions();
+});
+$('commune').addEventListener('blur', () => setTimeout(fermerSuggestions, 200));
+
+/* -- Carte 1 : ajout manuel à la liste -- */
+$('ajouterListe').onclick = () => {
+  const section = $('sec1').value.trim(), numero = $('num1').value.trim();
+  if (!inseeChoisi) { $('communeInfo').innerHTML = '<span class="ko">✗ choisir d\'abord une commune</span>'; return; }
+  if (!section && !numero) {   // XYLO : ni section ni numéro → la commune entière
+    ajouterRang({ insee: inseeChoisi, nom: nomCommune, prefixe: prefixeChoisi, section: '', numero: '', communeSeule: true, statut: 'ok', msg: '', origine: 'Références cadastrales' });
+    $('communeInfo').innerHTML = '<span class="ok">✓ ' + ech(nomCommune) + '</span> — commune entière dans la liste ; ajoutez une section et un numéro pour une parcelle';
+    return;
+  }
+  if (!section || !/^\d+$/.test(numero)) return;
+  const rang = { insee: inseeChoisi, nom: nomCommune, prefixe: prefixeChoisi, section: section.toUpperCase(), numero, statut: 'attente', msg: 'vérification au cadastre…', origine: 'Références cadastrales' };
+  ajouterRang(rang);
+  verifierParcelle(rang);
+  $('sec1').value = ''; $('num1').value = ''; $('sec1').focus();
+};
+$('num1').addEventListener('keydown', e => { if (e.key === 'Enter') $('ajouterListe').click(); });
+
+/* -- Carte 2 : collage et glisser-déposer (listes, et extraits cadastraux modèle 1 en texte ou PDF) -- */
+$('importer').onclick = () => { importerTexte($('colle').value, 'Liste collée'); $('colle').value = ''; };
+const zone = $('carteimport');
+zone.addEventListener('dragover', e => { e.preventDefault(); $('colle').classList.add('zonedrop'); });
+zone.addEventListener('dragleave', () => $('colle').classList.remove('zonedrop'));
+zone.addEventListener('drop', async e => {
+  e.preventDefault(); $('colle').classList.remove('zonedrop');
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f && /\.pdf$/i.test(f.name)) {
+    try { importerTexte(await textePdf(f)); }
+    catch(err) { alert('Lecture du PDF impossible : ' + (err && err.message ? err.message : err) + '\n\nSolution immédiate : ouvrez le PDF, sélectionnez tout son texte (Ctrl+A, Ctrl+C) et collez-le dans la zone.\nPour m\'aider à corriger : F12 → onglet Console → copier ce qui est en rouge.'); }
+  }
+  else if (f) { const rd = new FileReader(); rd.onload = () => importerTexte(String(rd.result)); rd.readAsText(f); }
+  else { const t = e.dataTransfer.getData('text/plain'); if (t) importerTexte(t); }
 });
 
+/* Worker pdf.js : un worker ne peut pas être chargé depuis un autre domaine (cdnjs) —
+   on récupère son code par fetch (CORS ouvert) et on le sert en blob local. */
+let workerPdfUrl = null;
+async function preparerWorkerPdf(){
+  if (workerPdfUrl) return workerPdfUrl;
+  const url = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try {
+    const code = await (await fetch(url)).text();
+    workerPdfUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  } catch(e) { workerPdfUrl = url; } // dernier recours : URL directe
+  return workerPdfUrl;
+}
+
+/* Extraction du texte d'un PDF (pdf.js), lignes reconstituées par position verticale */
+async function textePdf(fichier){
+  if (typeof pdfjsLib === 'undefined') throw new Error('bibliothèque PDF non chargée (pdf.min.js)');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = await preparerWorkerPdf();
+  const doc = await pdfjsLib.getDocument({ data: await fichier.arrayBuffer() }).promise;
+  const pages = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const tc = await (await doc.getPage(p)).getTextContent();
+    const lignes = new Map(); // y arrondi → morceaux [x, texte]
+    for (const it of tc.items) {
+      const y = Math.round(it.transform[5]);
+      if (!lignes.has(y)) lignes.set(y, []);
+      lignes.get(y).push([it.transform[4], it.str]);
+    }
+    const tri = [...lignes.entries()].sort((a, b) => b[0] - a[0]); // haut de page d'abord
+    pages.push(tri.map(([, morceaux]) => morceaux.sort((a, b) => a[0] - b[0]).map(m => m[1]).join(' ')).join('\n'));
+  }
+  return pages.join('\n');
+}
+
+/* Analyse d'une ligne : jetons séparés par tab / ; / , / espaces.
+   - jeton de 5 chiffres → code INSEE
+   - jeton lettres (1-2, préfixe 0 admis) → section
+   - jeton 1-4 chiffres → numéro de parcelle
+   - le reste → nom de commune
+   Ligne sans commune → hérite de la précédente. */
+/* Devine la commune d'un document collé ou glissé, par essais successifs :
+   1. codes DEP + COM (en-tête modèle 1)  2. INSEE ou code postal isolé en tête
+   3. nom en clair (« COM 093 NOM », « commune de NOM ») validé contre geo.api.gouv.fr */
+/* Commune fusionnée / absorbée (leçon CERTIF, mémo v3 § 8 — Lomme 59355 → Lille 59350, préfixe 355) :
+   le code d'une ancienne commune se résout en (commune actuelle + préfixe cadastral) */
+async function communeAncienne(code){
+  try {
+    const r = await (await fetch('https://geo.api.gouv.fr/communes_associees_deleguees/' + code)).json();
+    if (r && r.chefLieu) {
+      const chef = await (await fetch('https://geo.api.gouv.fr/communes/' + r.chefLieu + '?fields=code,nom')).json();
+      if (chef && chef.code) return { code: chef.code, nom: chef.nom + ' — ' + r.nom, prefixe: code.slice(2) };
+    }
+  } catch(e) {}
+  return null;
+}
+
+async function devinerCommune(texte){
+  const tete = texte.slice(0, 1200);
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  const geo = async p => { try { const r = await (await fetch('https://geo.api.gouv.fr/communes?' + p + '&fields=code,nom&limit=2')).json(); return Array.isArray(r) ? r : []; } catch { return []; } };
+  // en-tête SPDC réel (extrait modèle 1) : « Département : 059 … Commune : NOM 009 »
+  // — le département est sur 3 chiffres et le code commune SUIT le nom (constaté sur pièce le 20/08)
+  // ⚠ selon l'extracteur, le code à 3 chiffres sort AVANT ou APRÈS le nom (« 009 VILLENEUVE D ASCQ »
+  // en navigateur, « VILLENEUVE D ASCQ 009 » ailleurs) : on capture le segment entier et on y prend les deux.
+  const mSpdc = tete.match(/D[eé]partement\s*:?\s*0?(\d{2})\d?\b[\s\S]{0,120}?Commune\s*:?\s*([^\n]{1,70})/i);
+  if (mSpdc) {
+    const dep = mSpdc[1], seg = mSpdc[2];
+    const mC3 = seg.match(/\b(\d{3})\b/);
+    const nomSeg = seg.replace(/\b\d{3}\b/, '').replace(/\s{2,}/g, ' ').trim();
+    if (mC3) {
+      const insee = dep + mC3[1];
+      const cs = await geo('code=' + insee);
+      if (cs.length) return cs[0];
+      const anc = await communeAncienne(insee);
+      if (anc) return anc;
+    }
+    if (nomSeg.length >= 3) {
+      // repli : le nom en clair validé par concordance, filtré sur le département
+      const csN = await geo('nom=' + encodeURIComponent(nomSeg) + '&boost=population&limit=5&codeDepartement=' + dep);
+      for (const c of csN)
+        if (norm(c.nom) === norm(nomSeg) || (mC3 && c.code.slice(-3) === mC3[1])) return c;
+    }
+  }
+
+  // « DEP », « DÉP », « Département »… et le code commune à 3 chiffres
+  const mDep = tete.match(/D[EÉ]P[A-ZÉ]*\D{0,10}?(\d{2})\b/i);
+  const mCom = tete.match(/\bCOM(?:MUNE)?\D{0,12}?(\d{3})\b/i);
+  if (mDep && mCom) {
+    const code = mDep[1] + mCom[1];
+    const cs = await geo('code=' + code);
+    if (cs.length) return cs[0];
+    const anc = await communeAncienne(code);      // commune fusionnée : Lomme → Lille + préfixe 355
+    if (anc) return anc;
+    // code composé introuvable : on continue sur le nom
+  }
+  const m5 = tete.match(/\b(\d{5})\b/);
+  if (m5) {
+    let cs = await geo('code=' + m5[1]);          // INSEE
+    if (cs.length) return cs[0];
+    const anc = await communeAncienne(m5[1]);     // INSEE d'une ancienne commune
+    if (anc) return anc;
+    cs = await geo('codePostal=' + m5[1]);        // code postal, seulement s'il est sans ambiguïté
+    if (cs.length === 1) return cs[0];
+  }
+  const cands = [];
+  let m = tete.match(/COM(?:MUNE)?\D{0,12}\d{3}\s+([A-ZÀ-Ý][A-ZÀ-Ý' -]{2,40})/);
+  if (m) cands.push(m[1]);
+  m = tete.match(/commune\s+(?:de\s+|d['’]\s*)?([A-Za-zÀ-ÿ' -]{3,40})/i);
+  if (m) cands.push(m[1]);
+  for (let cand of cands) {
+    cand = cand.trim().replace(/\s{2,}/g, ' ');
+    const cs = await geo('nom=' + encodeURIComponent(cand) + '&boost=population' + (mDep ? '&codeDepartement=' + mDep[1] : '') + '&limit=5');
+    for (const c of cs) {
+      // accepté si le nom concorde (sans accents, apostrophes ni tirets)…
+      if (norm(c.nom) === norm(cand) || norm(cand).includes(norm(c.nom)) || norm(c.nom).includes(norm(cand))) return c;
+      // …ou si le code INSEE s'ALIGNE sur le code commune de l'en-tête (nom estropié, OCR, abréviations)
+      if (mCom && c.code.slice(-3) === mCom[1] && (!mDep || c.code.slice(0, 2) === mDep[1])) return c;
+    }
+  }
+  return null;
+}
+
+async function importerTexte(texte, origine){
+  if (!texte || !texte.trim()) return;
+  origine = origine || 'Liste collée';
+  // extrait cadastral modèle 1 (relevé de propriété) : parseur dédié
+  if (/relev[eé]\s+de\s+propri[eé]t[eé]|extrait\s+cadastral|mod[eè]le\s*1|propri[eé]taire|\bHA\b\s+\bA\b\s+\bCA\b/i.test(texte))
+    return importerModele1(texte);
+  // commune de secours pour les lignes qui n'en portent pas : devinée du texte, sinon celle de l'onglet « Références cadastrales »
+  const devine = await devinerCommune(texte);
+  if (devine) cacheCommunes.set('i:' + devine.code, devine);
+  const secours = devine || (inseeChoisi ? { code: inseeChoisi, nom: nomCommune, prefixe: prefixeChoisi } : null);
+  let dernier = null; // {insee?, nomBrut?}
+  for (const brute of texte.split(/\r?\n/)) {
+    const ligne = brute.trim();
+    if (!ligne) continue;
+    const jetons = ligne.split(/[\t;,]+|\s{1,}/).map(j => j.trim()).filter(Boolean);
+    let insee = null, section = null, numero = null; const motsCommune = [];
+    for (let k = 0; k < jetons.length; k++) {
+      const j = jetons[k], suivant = jetons[k + 1];
+      if (!insee && !section && /^\d{5}$/.test(j)) { insee = j; continue; }
+      // une section n'est reconnue que si son numéro la suit IMMÉDIATEMENT :
+      // « L ABERGEMENT » ou « SAINT B DUPONT » ne produisent plus de fausses sections
+      if (!section && /^0?[A-Za-z]{1,2}$/.test(j) && suivant !== undefined && /^\d{1,4}$/.test(suivant)) {
+        section = j.toUpperCase(); numero = suivant; k++; continue;
+      }
+      motsCommune.push(j);
+    }
+    if (motsCommune.length) dernier = { insee: null, nomBrut: motsCommune.join(' ') };
+    else if (insee) dernier = { insee, nomBrut: null };
+    if (!section || !numero) {   // XYLO : une ligne sans parcelle désigne la commune entière
+      if (insee || motsCommune.length) {
+        const seule = { insee: insee || null, nomBrut: insee ? null : motsCommune.join(' '), nom: '', section: '', numero: '', communeSeule: true, statut: 'attente', msg: 'résolution…', origine };
+        ajouterRang(seule); if (LISTE.indexOf(seule) >= 0) resoudreCommune(seule);   // déjà dans la liste : rien à résoudre
+      }
+      continue;
+    }
+    const rang = { insee: insee || (dernier && dernier.insee) || null,
+                   nomBrut: (dernier && dernier.nomBrut) || null,
+                   nom: '', section, numero, statut: 'attente', msg: 'résolution…', origine };
+    if (!rang.insee && !rang.nomBrut && secours) { rang.insee = secours.code; rang.prefixe = secours.prefixe || null; } // commune devinée / carte 1
+    if (!rang.insee && !rang.nomBrut) { rang.statut = 'erreur'; rang.msg = 'commune manquante (aucune détectée dans le texte, aucune choisie dans l\'onglet « Références cadastrales »)'; }
+    ajouterRang(rang);
+    if (rang.statut === 'attente') resoudreCommune(rang);
+  }
+}
+
+/* Extrait cadastral modèle 1 : extraction des couples section + n° de plan.
+   Commune : code INSEE détecté en tête d'extrait, sinon commune sélectionnée en carte 1.
+   Filet de sécurité : chaque référence extraite est vérifiée au cadastre (✗ si inexistante). */
+async function importerModele1(texte, silencieux){
+  // commune devinée du document (codes DEP+COM, INSEE, nom en clair) — sinon carte 1
+  const devine = await devinerCommune(texte);
+  if (devine) cacheCommunes.set('i:' + devine.code, devine);
+  const insee = devine ? devine.code : (inseeChoisi || null);
+  const nomDevine = devine ? devine.nom : (insee ? nomCommune : '');
+  let n = 0;
+  for (const brute of texte.split(/\r?\n/)) {
+    const ligne = brute.trim();
+    if (!ligne || /CONTENANCE|REVENU|LIVRE\s+FONCIER|^HA\b/i.test(ligne)) continue;
+    const jetons = ligne.split(/\s+/);
+    for (let i = 0; i < jetons.length - 1; i++) {
+      // section stricte (1-2 majuscules, unités de surface exclues) suivie d'un n° de plan
+      if (/^[A-Z]{1,2}$/.test(jetons[i]) && !/^(HA|CA|M2|A)$/.test(jetons[i]) && /^\d{1,4}$/.test(jetons[i + 1])) {
+        const rang = { insee, nomBrut: null, nom: nomDevine || '', prefixe: (devine && devine.prefixe) || (insee === inseeChoisi ? prefixeChoisi : null),
+                       section: jetons[i], numero: jetons[i + 1], origine: 'Relevé de propriété',
+                       statut: insee ? 'attente' : 'erreur',
+                       msg: insee ? 'vérification au cadastre…' : 'commune non identifiée dans l\'extrait — la choisir dans l\'onglet « Références cadastrales » puis déposer de nouveau' };
+        ajouterRang(rang);
+        if (insee) {
+          if (rang.nom) verifierParcelle(rang);
+          else resoudreCommune(rang); // résout le nom depuis l'INSEE puis vérifie au cadastre
+        }
+        n++; break; // une référence par ligne dans un modèle 1
+      }
+    }
+  }
+  if (!n && !silencieux) alert('Aucune référence de parcelle reconnue dans cet extrait. Vous pouvez coller les références à la main (une par ligne : section numéro).');
+  return n;
+}
+
+/* NB : les sections « A » seules sont écartées du parseur modèle 1 (ambiguïté avec l'unité are) —
+   pour une section A, passer par la carte 1 ou une ligne « commune A numéro ». */
+
+/* Résolution des communes importées — cache + appels geo.api.gouv.fr */
+const cacheCommunes = new Map();
+async function resoudreCommune(r){
+  const cle = r.insee ? 'i:' + r.insee : 'n:' + r.nomBrut.toLowerCase();
+  try {
+    let c = cacheCommunes.get(cle);
+    if (!c) {
+      const arrdt = /^(751(0[1-9]|1\d|20)|6938[1-9]|132(0[1-9]|1[0-6]))$/.test(r.insee || ''); // 21/12/2026
+      const url = r.insee
+        ? 'https://geo.api.gouv.fr/communes/' + r.insee + '?fields=code,nom' + (arrdt ? '&type=arrondissement-municipal' : '')
+        : 'https://geo.api.gouv.fr/communes?nom=' + encodeURIComponent(r.nomBrut) + '&fields=code,nom&boost=population&limit=1';
+      const rep = await (await fetch(url)).json();
+      c = Array.isArray(rep) ? rep[0] : rep;
+      if ((!c || !c.code) && r.insee) c = await communeAncienne(r.insee); // commune fusionnée (leçon CERTIF)
+      if (!c || !c.code) throw new Error('introuvable');
+      cacheCommunes.set(cle, c);
+    }
+    r.insee = c.code; r.nom = c.nom; if (c.prefixe) r.prefixe = c.prefixe;
+    if (r.communeSeule) {   // commune entière : rien à vérifier au cadastre ; doublon retiré une fois le code connu
+      const double = LISTE.find(x => x !== r && x.communeSeule && x.insee === r.insee);
+      const place = LISTE.indexOf(r);
+      if (double) { if (place >= 0) LISTE.splice(place, 1); } else { r.statut = 'ok'; r.msg = ''; }
+      rendreListe(); return;
+    }
+    r.msg = 'vérification au cadastre…'; rendreListe();
+    await verifierParcelle(r); return;
+  } catch {
+    r.statut = 'erreur'; r.msg = 'commune non résolue : « ' + (r.nomBrut || r.insee) + ' »';
+  }
+  rendreListe();
+}
+
+/* Vérification d'existence de la parcelle au plan cadastral (API Carto), dès l'ajout */
+async function verifierParcelle(r){
+  try {
+    const sec = r.section.trim().toUpperCase().replace(/^0+(?=[A-Z])/,'').padStart(2,'0');
+    const num = String(parseInt(r.numero,10)).padStart(4,'0');
+    const pab = r.prefixe && r.prefixe !== '000' ? '&com_abs=' + r.prefixe : ''; // ancienne commune : préfixe cadastral
+    if (VILLES_A_ARRONDISSEMENTS.includes(r.insee)) { // 21/12/2026 : la ville entière ne désigne pas une parcelle
+      r.statut = 'erreur'; r.msg = 'choisir l\'arrondissement (ex. « Paris 7e ») : la section seule ne désigne pas la parcelle';
+      rendreListe(); return;
+    }
+    const base = 'https://apicarto.ign.fr/api/cadastre/parcelle?' + qsCadastre(r.insee) + pab;
+    const rep = await (await fetch(base + '&section=' + sec + '&numero=' + num + '&_limit=1')).json();
+    if (rep.features && rep.features.length) { r.statut = 'ok'; r.msg = ''; r.parcelle = rep.features[0]; }
+    else {
+      // diagnostic : la section existe-t-elle ? combien de parcelles y porte-t-elle ?
+      r.statut = 'erreur';
+      const ref = r.section + ' ' + parseInt(r.numero, 10) + (r.prefixe && r.prefixe !== '000' ? ', préfixe ' + r.prefixe : '');
+      try {
+        const secRep = await (await fetch(base + '&section=' + sec + '&_limit=1')).json();
+        const nb = secRep.totalFeatures || 0;
+        if (!nb) r.msg = 'section ' + r.section + ' inexistante ici (' + ref + ') — vérifier la section, ou ancienne lettre de section';
+        else {
+          const ex = secRep.features && secRep.features[0] ? parseInt(secRep.features[0].properties.numero, 10) : null;
+          r.msg = 'n° absent de la section ' + r.section + ' (' + nb + ' parcelles' + (ex ? ', ex. n° ' + ex : '') + ') — ' +
+                  'numéro inexistant ou ANCIENNE NUMÉROTATION (renumérotation, remembrement) : vérifier sur un document récent';
+        }
+      } catch { r.msg = 'parcelle introuvable au cadastre (' + ref + ') — vérifier section et numéro'; if (window.signalerErreurTest) window.signalerErreurTest(r.msg); }
+    }
+  } catch {
+    // service indisponible : on n'invalide pas la ligne, l'analyse tranchera
+    r.statut = 'ok'; r.msg = '';
+  }
+  rendreListe();
+}
+
+function ajouterRang(r){
+  r.id = ++idListe;
+  // dédoublonnage sur insee+préfixe+section+numero (les rangs en résolution passent le filtre)
+  if (r.insee && LISTE.some(x => x.insee === r.insee && (x.prefixe || '000') === (r.prefixe || '000') && x.section === r.section && String(parseInt(x.numero,10)) === String(parseInt(r.numero,10)))) return;
+  LISTE.push(r);
+  rendreListe();
+}
+
+function rendreListe(){
+  const t = $('tliste');
+  $('compteur').textContent = LISTE.length;
+  $('listevide').hidden = !!LISTE.length;
+  if (!LISTE.length) { t.innerHTML = ''; $('compteliste').textContent = ''; majBouton(); return; }
+  t.innerHTML = LISTE.map(r => '<tr>' +
+      '<td>' + ech(r.nom || r.nomBrut || '—') + (r.insee ? ' <span class="insee">(' + ech(r.insee) + ')</span>' : '') + '</td>' +
+      '<td><span class="refs">' + (r.communeSeule ? 'commune entière' : ech(String(r.section).replace(/^0+(?=[A-Z])/, '')) + ' ' + ech(String(parseInt(r.numero,10)))) + '</span></td>' +
+      '<td class="origine">' + ech(r.origine || 'Références cadastrales') + '</td>' +
+      '<td class="st-' + r.statut + '">' + (r.statut === 'ok' ? (r.communeSeule ? '✓ commune' : '✓ au cadastre') : r.statut === 'attente' ? '⏳ ' + ech(r.msg) : '✗ ' + ech(r.msg)) + '</td>' +
+      '<td><button class="suppr" type="button" data-id="' + r.id + '" title="Retirer de la liste" aria-label="Retirer de la liste">✕</button></td></tr>').join('');
+  t.querySelectorAll('button.suppr').forEach(b => b.onclick = () => {
+    const i = LISTE.findIndex(x => x.id === +b.dataset.id);
+    if (i >= 0) LISTE.splice(i, 1);
+    rendreListe();
+  });
+  const oks = LISTE.filter(r => r.statut === 'ok').length;
+  const errs = LISTE.filter(r => r.statut === 'erreur').length;
+  $('compteliste').textContent = LISTE.length + ' ligne(s) — ' + oks + ' prête(s)' +
+    (errs ? ', ' + errs + ' en erreur (corriger ou retirer)' : '') +
+    (LISTE.length - oks - errs ? ', ' + (LISTE.length - oks - errs) + ' en résolution' : '');
+  majBouton();
+}
+
+$('vider').onclick = () => { LISTE.length = 0; rendreListe(); };
+function majBouton(){
+  const oks = LISTE.filter(r => r.statut === 'ok').length;
+  $('lancer').disabled = !oks;
+  $('lancer').textContent = oks ? 'Lancer l\'analyse (' + oks + ' ligne' + (oks > 1 ? 's' : '') + ')' : 'Lancer l\'analyse';
+}
+
+
+/* ---------- 01/01/2027 (JFD) — SAISIE COMMUNE : onglets, entrée par adresse, dépôt du relevé de propriété ---------- */
+function choisirOnglet(nom){
+  document.querySelectorAll('.onglet').forEach(b => { const a = b.dataset.onglet === nom; b.classList.toggle('actif', a); b.setAttribute('aria-pressed', a ? 'true' : 'false'); });
+  ['refs', 'adresse', 'releve'].forEach(n => { $('pan-' + n).hidden = n !== nom; });
+}
+document.querySelectorAll('.onglet').forEach(b => b.addEventListener('click', () => choisirOnglet(b.dataset.onglet)));
+
+/* -- Onglet « Adresse » (repris d'URBA) : Base Adresse Nationale → point → parcelle du plan cadastral (API Carto) -- */
+let adrChoix = null, adrMinuteur = null, adrPropositions = [];
+async function geocoderAdresse(q, limite){
+  const r = await fetch('https://api-adresse.data.gouv.fr/search/?q=' + encodeURIComponent(q) + '&limit=' + (limite || 5));
+  if (!r.ok) throw new Error('service d\'adresse indisponible');
+  const fc = await r.json();
+  return (fc.features || []).map(f => ({ label: f.properties.label, sorte: f.properties.type || '', lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+}
+function dansAnneau(x, y, a){
+  let dedans = false;
+  for (let i = 0, j = a.length - 1; i < a.length; j = i++) {
+    const xi = a[i][0], yi = a[i][1], xj = a[j][0], yj = a[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) dedans = !dedans;
+  }
+  return dedans;
+}
+function dansGeometrie(x, y, g){
+  const poly = p => dansAnneau(x, y, p[0]) && !p.slice(1).some(trou => dansAnneau(x, y, trou));
+  if (!g) return false;
+  if (g.type === 'Polygon') return poly(g.coordinates);
+  if (g.type === 'MultiPolygon') return g.coordinates.some(poly);
+  return false;
+}
+async function parcellesParGeometrie(geom){
+  const r = await fetch('https://apicarto.ign.fr/api/cadastre/parcelle?geom=' + encodeURIComponent(JSON.stringify(geom)));
+  if (!r.ok) throw new Error('cadastre indisponible');
+  const fc = await r.json();
+  return (fc && fc.features) || [];
+}
+/* rend { parcelle, exacte } : exacte = le point de l'adresse tombe DANS la parcelle ; sinon c'est la plus proche du point (repli de 35 m) */
+async function parcelleAuPoint(lon, lat){
+  let fs = await parcellesParGeometrie({ type: 'Point', coordinates: [lon, lat] });
+  if (fs.length) return { parcelle: fs[0], exacte: true };
+  const dLat = 35 / 111320, dLon = 35 / (111320 * Math.cos(lat * Math.PI / 180));
+  fs = await parcellesParGeometrie({ type: 'Polygon', coordinates: [[[lon - dLon, lat - dLat], [lon + dLon, lat - dLat], [lon + dLon, lat + dLat], [lon - dLon, lat + dLat], [lon - dLon, lat - dLat]]] });
+  if (!fs.length) return null;
+  const dedans = fs.find(f => dansGeometrie(lon, lat, f.geometry));
+  if (dedans) return { parcelle: dedans, exacte: true };
+  /* la plus proche = celle dont le CONTOUR passe le plus près du point (et non celle dont le centre est le plus près :
+     une grande parcelle a son centre loin de la rue) ; distances en mètres, repère local */
+  const kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 111320;
+  const dSeg = (a, b) => { const ax = (a[0] - lon) * kx, ay = (a[1] - lat) * ky, bx = (b[0] - lon) * kx, by = (b[1] - lat) * ky;
+    const vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy; let u = l2 ? -(ax * vx + ay * vy) / l2 : 0; u = Math.max(0, Math.min(1, u));
+    return Math.hypot(ax + u * vx, ay + u * vy); };
+  const dGeo = g => { let m = Infinity; const polys = g.type === 'Polygon' ? [g.coordinates] : (g.type === 'MultiPolygon' ? g.coordinates : []);
+    polys.forEach(po => po.forEach(an => { for (let i = 1; i < an.length; i++) m = Math.min(m, dSeg(an[i - 1], an[i])); })); return m; };
+  const tri = fs.map(f => ({ f, d: dGeo(f.geometry) })).sort((a, b) => a.d - b.d);
+  return { parcelle: tri[0].f, exacte: false, metres: Math.round(tri[0].d) };
+}
+/* code INSEE d'une parcelle du plan : département + commune, ou département + arrondissement (Paris, Lyon, Marseille) */
+function inseeDeParcelle(p){
+  const dep = String(p.code_dep || ''), arr = String(p.code_arr || '');
+  if (arr && arr !== '000' && /^(75|69|13)$/.test(dep)) return dep + arr;
+  if (p.code_insee && !VILLES_A_ARRONDISSEMENTS.includes(String(p.code_insee))) return String(p.code_insee);
+  return dep + String(p.code_com || '');
+}
+function fermerAdrSugg(){ $('adrSugg').style.display = 'none'; $('adrSugg').innerHTML = ''; adrPropositions = []; }
+$('adr').addEventListener('input', () => {
+  adrChoix = null; clearTimeout(adrMinuteur); $('adrInfo').textContent = '';
+  const q = $('adr').value.trim();
+  if (q.length < 4) { fermerAdrSugg(); return; }
+  adrMinuteur = setTimeout(async () => {
+    try {
+      adrPropositions = await geocoderAdresse(q, 5);
+      if (!adrPropositions.length) { fermerAdrSugg(); return; }
+      $('adrSugg').innerHTML = adrPropositions.map((f, i) => '<div data-i="' + i + '">' + ech(f.label) + '</div>').join('');
+      $('adrSugg').style.display = 'block';
+      $('adrSugg').querySelectorAll('div[data-i]').forEach(d => {
+        d.onmousedown = e => { e.preventDefault(); adrChoix = adrPropositions[+d.dataset.i]; $('adr').value = adrChoix.label; fermerAdrSugg(); };
+      });
+    } catch(e) { fermerAdrSugg(); }
+  }, 280);
+});
+$('adr').addEventListener('blur', () => setTimeout(fermerAdrSugg, 200));
+$('adr').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fermerAdrSugg(); ajouterAdresse(); } if (e.key === 'Escape') fermerAdrSugg(); });
+async function ajouterAdresse(){
+  const q = $('adr').value.trim();
+  if (!q) { $('adrInfo').innerHTML = '<span class="ko">✗ saisir une adresse</span>'; return; }
+  $('adrAjouter').disabled = true;
+  $('adrInfo').textContent = 'Recherche de la parcelle…';
+  try {
+    let f = adrChoix;
+    if (!f) { const l = await geocoderAdresse(q, 1); if (!l.length) throw new Error('adresse introuvable — précisez le numéro, la voie et la commune'); f = l[0]; }
+    /* une rue ou une commune seule ne désigne pas une parcelle : il faut un numéro reconnu par la Base Adresse Nationale */
+    if (f.sorte !== 'housenumber') throw new Error('numéro non reconnu dans la Base Adresse Nationale (trouvé : « ' + f.label + ' ») — choisissez une proposition avec son numéro, ou passez par les références cadastrales');
+    const trouve = await parcelleAuPoint(f.lon, f.lat);
+    if (!trouve) throw new Error('aucune parcelle trouvée à cette adresse — passez par les références cadastrales');
+    const p = trouve.parcelle.properties || {};
+    const insee = inseeDeParcelle(p);
+    if (!/^\w{5}$/.test(insee) || !p.section || !p.numero) throw new Error('réponse du cadastre incomplète pour cette adresse');
+    const prefixe = p.com_abs && p.com_abs !== '000' ? String(p.com_abs) : null;
+    const section = String(p.section).replace(/^0+(?=[A-Z])/, ''), numero = String(parseInt(p.numero, 10));
+    if (LISTE.some(x => x.insee === insee && (x.prefixe || '000') === (prefixe || '000') && String(x.section).replace(/^0+(?=[A-Z])/, '') === section && String(parseInt(x.numero, 10)) === numero)) {
+      $('adrInfo').innerHTML = '<span class="ok">✓ ' + ech(section + ' ' + numero) + '</span> — déjà dans la liste';
+    } else {
+      const rang = { insee, nomBrut: null, nom: '', prefixe, section, numero, statut: 'attente', msg: 'résolution…',
+                     origine: 'Adresse : ' + f.label + (trouve.exacte ? '' : (trouve.metres <= 1 ? ' (point en limite de parcelle : à contrôler)' : ' (parcelle la plus proche, à ' + trouve.metres + ' m du point : à contrôler)')) };
+      ajouterRang(rang);
+      resoudreCommune(rang);
+      $('adrInfo').innerHTML = '<span class="ok">✓ parcelle ' + ech(section + ' ' + numero) + '</span> — ajoutée à la liste' + (trouve.exacte ? '' : (trouve.metres <= 1 ? ' ; le point de l\'adresse est en limite de parcelle : à contrôler' : ' ; le point de l\'adresse tombe hors parcelle (voie), la plus proche a été retenue, à ' + trouve.metres + ' m : à contrôler'));
+    }
+    $('adr').value = ''; adrChoix = null;
+  } catch(e) {
+    const m = (e && e.message) || 'recherche impossible';
+    $('adrInfo').innerHTML = '<span class="ko">✗ ' + ech(m) + '</span>';
+    if (window.signalerErreurTest) window.signalerErreurTest('adresse : ' + m);
+  }
+  $('adrAjouter').disabled = false;
+}
+$('adrAjouter').onclick = ajouterAdresse;
+/* dictée de l'adresse (Chrome et Edge) : le texte dicté est posé dans le champ, puis la parcelle est cherchée */
+(function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, b = $('adrMic');
+  if (!SR) { b.disabled = true; b.title = 'Dictée indisponible sur ce navigateur (Chrome ou Edge)'; return; }
+  const rec = new SR(); rec.lang = 'fr-FR'; rec.interimResults = false; rec.maxAlternatives = 1; rec.continuous = false;
+  b.addEventListener('click', () => { try { rec.start(); b.classList.add('ecoute'); $('adrInfo').textContent = 'À l\'écoute…'; } catch(e) {} });
+  rec.onresult = ev => { const txt = ev.results[0][0].transcript; $('adr').value = txt; adrChoix = null; ajouterAdresse(); };
+  rec.onerror = e => { $('adrInfo').innerHTML = '<span class="ko">✗ dictée : ' + ech(e.error || 'erreur') + '</span>'; };
+  rec.onend = () => b.classList.remove('ecoute');
+})();
+
+/* -- Onglet « Relevé de propriété » : PDF numérique lu par pdf.js ; image ou PDF numérisé → lecture optique (Tesseract, chargé à la demande) -- */
+let tesseractPret = null;
+function chargerTesseract(){
+  if (window.Tesseract) return Promise.resolve();
+  if (!tesseractPret) tesseractPret = new Promise((ok, ko) => {
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload = () => ok(); s.onerror = () => { tesseractPret = null; ko(new Error('lecture optique indisponible (bibliothèque non chargée)')); };
+    document.head.appendChild(s);
+  });
+  return tesseractPret;
+}
+async function lectureOptique(toile){
+  await chargerTesseract();
+  const { data } = await Tesseract.recognize(toile, 'fra');
+  return (data && data.text) || '';
+}
+async function imageEnToile(fichier){
+  const url = URL.createObjectURL(fichier);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('image illisible')); i.src = url; });
+    const c = document.createElement('canvas'); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+    c.getContext('2d').drawImage(img, 0, 0); return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function pdfNumeriseEnTexte(fichier, dire){
+  pdfjsLib.GlobalWorkerOptions.workerSrc = await preparerWorkerPdf();
+  const doc = await pdfjsLib.getDocument({ data: await fichier.arrayBuffer() }).promise;
+  const n = Math.min(doc.numPages, 10); let texte = '';
+  for (let p = 1; p <= n; p++) {
+    dire('Lecture optique — page ' + p + ' / ' + n + '…');
+    const page = await doc.getPage(p), vp = page.getViewport({ scale: 2 });
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    texte += '\n' + await lectureOptique(c);
+  }
+  return texte;
+}
+async function deposerReleves(fichiers){
+  const dire = m => { $('depotInfo').textContent = m; };
+  for (const f of fichiers) {
+    try {
+      let texte = '', optique = false;
+      if (/\.pdf$/i.test(f.name) || /pdf$/i.test(f.type || '')) {
+        dire('Lecture de « ' + f.name + ' »…');
+        texte = await textePdf(f);
+        if (texte.replace(/\s/g, '').length < 40) { optique = true; texte = await pdfNumeriseEnTexte(f, dire); }
+      } else if (/^image\//.test(f.type || '') || /\.(png|jpe?g|webp|gif|bmp|tiff?)$/i.test(f.name)) {
+        optique = true; dire('Lecture optique de « ' + f.name + ' »…');
+        texte = await lectureOptique(await imageEnToile(f));
+      } else {
+        texte = await new Promise((ok, ko) => { const rd = new FileReader(); rd.onload = () => ok(String(rd.result)); rd.onerror = () => ko(new Error('fichier illisible')); rd.readAsText(f); });
+      }
+      const avant = LISTE.length;
+      const lues = await importerModele1(texte, true);
+      let large = false;
+      if (!lues) large = await lectureLarge(texte);
+      const ajoutees = LISTE.length - avant;
+      $('depotInfo').innerHTML = ajoutees
+        ? '<span class="ok">✓ « ' + ech(f.name) + ' »</span> — ' + ajoutees + ' parcelle' + (ajoutees > 1 ? 's' : '') + ' ajoutée' + (ajoutees > 1 ? 's' : '') + ' à la liste' + (optique ? ' (lecture optique : à contrôler ligne par ligne)' : '') + (large ? ' — document autre qu\'un extrait modèle 1 : références relevées au fil du texte, à contrôler' : '')
+        : '<span class="ko">✗ « ' + ech(f.name) + ' »</span> — aucune parcelle nouvelle reconnue';
+    } catch(e) {
+      const m = (e && e.message) || String(e);
+      $('depotInfo').innerHTML = '<span class="ko">✗ « ' + ech(f.name) + ' » : ' + ech(m) + '</span> — vous pouvez coller le texte de l\'extrait dans « Coller une liste de parcelles »';
+      if (window.signalerErreurTest) window.signalerErreurTest('relevé : ' + m);
+    }
+  }
+}
+(function(){
+  const d = $('depot'), ch = $('depotFichier');
+  ['dragenter', 'dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); d.classList.add('zonedrop'); }));
+  ['dragleave', 'drop'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); d.classList.remove('zonedrop'); }));
+  d.addEventListener('drop', e => { const fs = [...((e.dataTransfer && e.dataTransfer.files) || [])]; if (fs.length) deposerReleves(fs); });
+  $('depotChoisir').onclick = () => ch.click();
+  ch.addEventListener('change', () => { const fs = [...ch.files]; ch.value = ''; if (fs.length) deposerReleves(fs); });
+})();
+rendreListe();
+
+
+/* -- Lancement : la liste est rangée par commune, puis XYLO établit ses feuilles -- */
+$('lancer').onclick = async function(){
+  const rangs = LISTE.filter(r => r.statut === 'ok');
+  if (!rangs.length) return;
+  const btn = this; btn.disabled = true; btn.textContent = 'Préparation…';
+  const par = new Map();
+  for (const r of rangs) {
+    const ville = villeDe(r.insee), arr = ville !== r.insee;
+    if (!par.has(ville)) {
+      let i = null;
+      try { const l = await lookup(ville); if (l.length) i = mapApi(l[0]); } catch(e) {}
+      par.set(ville, { insee: ville, nom: (i && i.nom) || String(r.nom || ville).split(' — ')[0], cp: (i && i.cp) || '',
+                       lat: i ? i.lat : null, lon: i ? i.lon : null, biens: [], geo: {}, geoms: {} });
+    }
+    if (r.communeSeule) continue;
+    const c = par.get(ville);
+    const b = (r.prefixe && r.prefixe !== '000' ? r.prefixe + ' ' : '') + String(r.section).replace(/^0+(?=[A-Z])/, '') + ' ' + parseInt(r.numero, 10) + (arr ? ' (' + r.nom + ')' : '');
+    if (c.biens.indexOf(b) < 0) { c.biens.push(b); if (r.parcelle && r.parcelle.geometry) c.geoms[b] = r.parcelle.geometry; }
+  }
+  communes = Array.from(par.values());
+  etablir(btn, majBouton);
+};
+})();
+
 applyScope();
-render();
 </script>
 <!-- 11/12/2026 (JFD : « travaille sur l'accueil pour chaque outil ») — animation d'ouverture commune, reprise d'ASSISTANT :
      le nom de l'outil, un trait cyan, « FIDAL Notaires », sur fond nuit ; jouée une fois par session, après le voile d'accès
