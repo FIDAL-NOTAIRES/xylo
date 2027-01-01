@@ -16,6 +16,10 @@
     },
     "api/situation.js": {
       "maxDuration": 15
+    },
+    "api/parcelle.js": {
+      "maxDuration": 60,
+      "memory": 1024
     }
   }
 }
