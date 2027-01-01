@@ -877,6 +877,70 @@ function blocCartes(c){
   return h ? '<div class="cartes"><h3>' + L("Cartes — parcelle et périmètre", "Maps — plot and perimeter") + '</h3>' + h + '</div>' : "";
 }
 
+/* ============================================================
+   01/01/2027 (JFD, piste 4) — PROJET D'ATTESTATION SUR L'HONNEUR DE DÉBROUSSAILLEMENT
+   Texte relu le 01/01/2027 sur Légifrance : article D. 134-7 du code forestier (créé par le décret n° 2024-284
+   du 29 mars 2024, en vigueur depuis le 31 mars 2024), pris pour l'application de l'article L. 134-16.
+   Le cédant atteste sur l'honneur que l'obligation a été satisfaite ; l'attestation est annexée à la promesse
+   de vente ou au contrat préliminaire, et à l'acte authentique de vente. XYLO ne fait que préparer le projet :
+   l'identité du cédant, l'adresse et la signature restent à compléter, et le texte à relire par le rédacteur.
+   ============================================================ */
+function parcellesOld(c){
+  return (c.biens || []).filter(function(b){ var g = (c.geo || {})[b]; return g && g.etat === "ok" && g.old && g.old.length; });
+}
+function blocAttestation(c){
+  var ps = parcellesOld(c); if(!ps.length || LANGUE === "en") return "";
+  return '<div class="attest"><button type="button" class="attest-btn" data-attest="' + esc(c.insee) + '">Projet d\'attestation de débroussaillement (Word)</button>' +
+    '<span>Attestation sur l\'honneur du vendeur, à annexer à la promesse et à l\'acte (article D. 134-7 du code forestier) — ' +
+    esc(ps.join(", ")) + '. Projet à compléter et à relire.</span></div>';
+}
+function attestationWord(c){
+  var ps = parcellesOld(c), o = null;
+  ps.forEach(function(b){ if(!o) o = c.geo[b].old[0]; });
+  return chargerLib("docx").then(function(){
+    var D = window.docx, F = "Segoe UI", NOIR = "1A1A1A", GRIS = "657D96";
+    function R(x, k){ return new D.TextRun(Object.assign({ text:String(x), font:F, size:22, color:NOIR }, k || {})); }
+    function P(enfants, k){ return new D.Paragraph(Object.assign({ children:[].concat(enfants), spacing:{ after:200, line:320 }, alignment:D.AlignmentType.JUSTIFIED }, k || {})); }
+    var BLANC = "……………………………………………………";
+    var corps = [
+      P(R("ATTESTATION SUR L'HONNEUR", { bold:true, size:30 }), { alignment:D.AlignmentType.CENTER, spacing:{ after:80 } }),
+      P(R("Obligation de débroussaillement et de maintien en l'état débroussaillé", { size:24 }), { alignment:D.AlignmentType.CENTER, spacing:{ after:80 } }),
+      P(R("Articles L. 134-16 et D. 134-7 du code forestier", { size:20, color:GRIS }), { alignment:D.AlignmentType.CENTER, spacing:{ after:480 } }),
+      P([R("Je soussigné(e), "), R(BLANC + BLANC)], { alignment:D.AlignmentType.LEFT }),
+      P([R("demeurant "), R(BLANC + BLANC)], { alignment:D.AlignmentType.LEFT }),
+      P([R("agissant en qualité de cédant "), R("[le cas échéant : représentant de " + BLANC + "]", { color:GRIS })], { alignment:D.AlignmentType.LEFT }),
+      P(R("du bien ci-après désigné :")),
+      P([R("Commune : ", { bold:true }), R(c.nom + " (code INSEE " + c.insee + ")")], { spacing:{ after:80 } }),
+      P([R("Références cadastrales : ", { bold:true }), R(ps.join(", "))], { spacing:{ after:80 } }),
+      P([R("Adresse : ", { bold:true }), R(BLANC + BLANC)], { spacing:{ after:320 } }),
+      P(R("lequel est concerné par une obligation de débroussaillement ou de maintien en l'état débroussaillé résultant du titre III du livre Ier du code forestier,")),
+      P(R("atteste sur l'honneur que cette obligation a été satisfaite, conformément aux prescriptions légales et réglementaires, notamment aux modalités fixées par le représentant de l'État dans le département en application du dernier alinéa de l'article L. 131-10 du code forestier.", { bold:true })),
+      P(R("La présente attestation est établie pour être annexée à la promesse de vente ou au contrat préliminaire, selon le cas, et à l'acte authentique de vente, en application de l'article D. 134-7 du code forestier.")),
+      P([R("Fait à " + BLANC + ", le " + BLANC)], { spacing:{ before:480, after:480 } }),
+      P(R("Signature du cédant :"), { spacing:{ after:1400 } }),
+      P(R("Projet préparé par l'étude à partir du relevé XYLO du " + fr(todayISO()) + " : parcelle(s) relevée(s) dans la couche nationale « Débroussaillement » de l'IGN" +
+          (o && o.dat_ap_old ? ", zonage du département approuvé le " + o.dat_ap_old : "") +
+          ". L'attestation n'engage que son signataire ; le texte est à relire par le rédacteur de l'acte.", { size:16, color:GRIS, italics:true }), { spacing:{ after:0 } })
+    ];
+    var doc = new D.Document({
+      creator:"FIDAL Notaires", title:"Attestation de débroussaillement",
+      styles:{ default:{ document:{ run:{ font:F, size:22 } } } },
+      sections:[{ properties:{ page:{ margin:{ top:1400, bottom:1200, left:1400, right:1400 } } }, children:corps }]
+    });
+    return D.Packer.toBlob(doc);
+  }).then(function(blob){
+    telecharger(blob, todayISO() + "-attestation-debroussaillement-" + c.insee + ".docx");
+  });
+}
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-attest]") : null; if(!b) return;
+  var c = null; communes.forEach(function(x){ if(String(x.insee) === b.getAttribute("data-attest")) c = x; });
+  if(!c) return;
+  var lib = b.textContent; b.disabled = true; b.textContent = "Préparation…";
+  attestationWord(c).then(function(){ b.disabled = false; b.textContent = lib; },
+    function(err){ b.disabled = false; b.textContent = lib; alert("Le projet d'attestation n'a pas pu être produit : " + (err && err.message ? err.message : err)); });
+});
+
 /* Remplit c.geo[bien] = { etat, old:[…]|null, peb:[…]|null } pour toutes les parcelles saisies. */
 function collecte(suivi){
   var taches = [];
@@ -1157,6 +1221,7 @@ function build(){
 
       blocVigilance(x.pts) +
       blocCartes(c) +
+      blocAttestation(c) +
 
       '<div class="sheet-body' + (actifs.length > 1 ? " double" : "") + '">' +
         actifs.map(function(a){
@@ -2708,6 +2773,12 @@ applyScope();
   .carte-txt{font-size:12.5px;margin-top:6px;color:var(--nuit);font-weight:600}
   .carte-src{font-size:10.5px;color:var(--gris);margin-top:4px;line-height:1.4}
   @media print{.carte-svg,.carte-leg i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  /* 01/01/2027, piste 4 : projet d'attestation de débroussaillement */
+  .attest{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px;padding:12px 14px;border:1px solid #DADFE4;border-left:5px solid #D9822B;border-radius:8px;background:#FFF9F1;font-size:12px;color:var(--nuit)}
+  .attest span{flex:1 1 260px}
+  .attest-btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#256A71;color:#fff;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+  .attest-btn:hover{background:#1d565c}.attest-btn:disabled{opacity:.6;cursor:wait}
+  @media print{.attest{display:none!important}}
 </style>
 <div id="fidal-intro" hidden aria-hidden="true"><div class="fi-nom">XYLO</div><div class="fi-trait"></div><div class="fi-sous">FIDAL Notaires</div></div>
 <script>
